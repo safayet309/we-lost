@@ -1,7 +1,14 @@
 /* main.js — starts the homepage.
-   Flow:  data.js (load) -> sorting.js (order + number, Phase 5)
-          -> cards.js (draw) -> statistics (numbers in the hero + stats bar)
-   Other scripts can read the full ordered list from  window.WeLostApp.records */
+   Flow:  data.js (load) -> sorting.js (order + number) -> cards.js (draw) -> statistics
+   After everything is ready, main.js announces it with the event  "welost:ready".
+   Later scripts (search.js, filters.js, animations.js, ...) just listen for that event,
+   so this file does not need to change again:
+
+     document.addEventListener('welost:ready', function (e) {
+       var allRecords = e.detail.records;   // full ordered + numbered list
+     });
+
+   The same list is also available as  window.WeLostApp.records  */
 document.addEventListener('DOMContentLoaded', function () {
   window.WeLostApp = { records: [] };
 
@@ -29,28 +36,18 @@ document.addEventListener('DOMContentLoaded', function () {
     setStat('years', Object.keys(years).length);
   }
 
-  // Phase 4 temporary rule: number records in the order they are in the file.
-  // From Phase 5, sorting.js does this properly (by real death date).
-  function numberInGivenOrder(records) {
-    var n = 0;
-    return records.map(function (r) {
-      var copy = Object.assign({}, r);
-      copy.display_number = WeLostData.isValidDate(r.death_date) ? ++n : null;
-      return copy;
-    });
-  }
-
   WeLostCards.showMessage('Loading memorials…');
 
   WeLostData.getAll()
     .then(function (records) {
-      var ordered = (window.WeLostSorting && WeLostSorting.sortAndNumber)
-        ? WeLostSorting.sortAndNumber(records)
-        : numberInGivenOrder(records);
+      // Order by real death date and give every dated record its #number
+      var ordered = WeLostSorting.sortAndNumber(records);
 
       window.WeLostApp.records = ordered;
       updateStats(ordered);
       WeLostCards.render(ordered, ordered.length);
+
+      document.dispatchEvent(new CustomEvent('welost:ready', { detail: { records: ordered } }));
     })
     .catch(function (err) {
       console.warn('We Lost: could not load memorial data.', err);
