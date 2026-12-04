@@ -1,9 +1,5 @@
 
-/* cards.js — draws the memorial photo cards.
-   It does NOT sort or filter.
-   - sorting.js provides the display order.
-   - filters.js calls WeLostCards.render(filteredList).
-*/
+/* cards.js — We Lost Memorial Cards */
 (function () {
   'use strict';
 
@@ -42,12 +38,7 @@
       'Memorial of ' + name + '. Cause of death: ' + cause
     );
 
-    // Cause of death badge
-    link.appendChild(
-      el('span', 'memorial-card__cause', cause)
-    );
-
-    // Square photograph
+    // Photograph
     var photoWrap = el('div', 'memorial-card__photo');
 
     var img = document.createElement('img');
@@ -57,6 +48,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     img.src = WeLostData.photoUrl(record);
+
     img.alt = record.photograph_url
       ? 'Portrait of ' + name
       : 'No photograph available for ' + name;
@@ -70,7 +62,12 @@
     photoWrap.appendChild(img);
     link.appendChild(photoWrap);
 
-    // Card information
+    // Cause of death — below photograph
+    link.appendChild(
+      el('p', 'memorial-card__cause', cause)
+    );
+
+    // Name and date
     var body = el('div', 'memorial-card__body');
 
     body.appendChild(
@@ -89,10 +86,9 @@
     }
 
     body.appendChild(dateLine);
-
     link.appendChild(body);
-    li.appendChild(link);
 
+    li.appendChild(link);
     return li;
   }
 
@@ -111,7 +107,6 @@
     }
   }
 
-  // records = list to draw, total = full archive size (optional)
   function render(records, total) {
     if (!grid && !find()) return;
 
@@ -137,7 +132,6 @@
 
     updateCount(records.length);
 
-    // Notify other scripts that cards have been rendered
     document.dispatchEvent(
       new CustomEvent('welost:cards-rendered', {
         detail: { count: records.length }
@@ -145,7 +139,6 @@
     );
   }
 
-  // For loading and error messages
   function showMessage(text) {
     if (!grid && !find()) return;
 
