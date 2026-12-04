@@ -1,0 +1,15 @@
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--color-ivory);
+  line-height: 1.2;
+  font-weight: 700;
+}
+h1 { font-size: var(--fs-hero); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+
+p { font-size: var(--fs-base); color: var(--color-ivory); }
+
+.text-muted { color: var(--color-gray); }
+.text-gold { color: var(--color-gold); }
+.text-italic { font-style: italic; font-family: var(--font-serif); }
