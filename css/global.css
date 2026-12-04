@@ -1,0 +1,8 @@
+body {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+.phase1-test { max-width: 700px; margin: 0 auto; padding: 3rem 1.25rem; }
+.phase1-test h1 { color: var(--color-gold); font-family: Georgia, serif; }
