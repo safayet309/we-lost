@@ -1,217 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>We Lost — Every Life Leaves a Memory</title>
-  <meta name="description" content="A digital memorial preserving the memories of people who lost their lives in Bangladesh.">
+
+  <title>Memorial Profile — We Lost</title>
+
+  <meta
+    name="description"
+    content="In loving memory — We Lost Digital Memorial Archive of Bangladesh."
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 
-  <!-- Styles (order matters: variables first, responsive last) -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/typography.css">
-  <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/statistics.css">
-  <link rel="stylesheet" href="css/search.css">
-  <link rel="stylesheet" href="css/cards.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet"
+  >
 
- 
-  <!-- Scripts: Supabase first, then website data and other scripts -->
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/memorial-detail.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 
+  <!-- Supabase SDK -->
   <script
     src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
     defer>
   </script>
 
-  <script src="js/supabase-client.js" defer></script>
+  <!-- Supabase Client -->
+  <script src="../js/supabase-client.js" defer></script>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/sorting.js" defer></script>
-  <script src="js/cards.js" defer></script>
-  <script src="js/filters.js" defer></script>
-  <script src="js/search.js" defer></script>
-  <script src="js/animations.js" defer></script>
-  <script src="js/navigation.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <!-- Website Data -->
+  <script src="../js/data.js" defer></script>
+
+  <!-- Other JavaScript Files -->
+  <script src="../js/sorting.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/memorial-detail.js" defer></script>
 
 </head>
+
 <body>
 
+  <!-- Header -->
   <header class="site-header">
+
     <nav class="container nav" aria-label="Main navigation">
-      <a class="nav__logo" href="index.html" aria-label="We Lost home">
-        <img src="assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory">
+
+      <a
+        class="nav__logo"
+        href="../index.html"
+        aria-label="We Lost home"
+      >
+        <img
+          src="../assets/logo/logo.svg"
+          alt="We Lost — Every Life Leaves a Memory"
+        >
       </a>
 
       <ul class="nav__links" id="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="index.html#search">Search</a></li>
-        <li><a href="timeline.html">Timeline</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li class="nav__mobile-only"><a href="index.html#in-memory">In Memory</a></li>
+
+        <li>
+          <a href="../index.html">Home</a>
+        </li>
+
+        <li>
+          <a href="../about.html">About</a>
+        </li>
+
+        <li>
+          <a href="../index.html#search">Search</a>
+        </li>
+
+        <li>
+          <a href="../timeline.html">Timeline</a>
+        </li>
+
+        <li>
+          <a href="../contact.html">Contact</a>
+        </li>
+
+        <li class="nav__mobile-only">
+          <a href="../index.html#in-memory">In Memory</a>
+        </li>
+
       </ul>
 
-      <a class="btn btn-outline nav__memory" href="index.html#in-memory">In Memory</a>
+      <a
+        class="btn btn-outline nav__memory"
+        href="../index.html#in-memory"
+      >
+        In Memory
+      </a>
 
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
+
     </nav>
+
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero__content">
-        <h1 class="hero__title">We Lost</h1>
-        <p class="hero__tagline">Every Life Leaves a Memory.</p>
-        <p class="hero__intro">
-          A digital memorial preserving the memories of people who lost their lives in Bangladesh due to accidents, disasters, violence, and other tragic events.
-        </p>
-        <div class="hero__count">
-          <strong data-stat="people">0</strong>
-          <span>Lives Remembered</span>
-        </div>
-      </div>
-    </section>
+  <!-- Main Content -->
+  <main class="detail-page">
 
-    <!-- SEARCH & FILTER (Phase 6 — Positioned directly below Hero as in reference) -->
-    <section class="search" id="search" aria-labelledby="search-title">
-      <div class="container">
-        <h2 class="search__title" id="search-title">Find a Memorial</h2>
-        <form class="search__form" id="search-form" role="search" novalidate>
-          <div class="search__field search__field--name">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-muted, #96969C);">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <label for="search-name">Name</label>
-            <input type="search" id="search-name" name="name" placeholder="Search by name..." autocomplete="off">
-          </div>
+    <div class="container">
 
-          <div class="search__field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <label for="filter-district">District</label>
-            <select id="filter-district" name="district">
-              <option value="">All Districts</option>
-            </select>
-          </div>
+      <!-- Back Navigation -->
+      <nav class="detail-back" aria-label="Breadcrumb">
 
-          <div class="search__field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <label for="filter-year">Year</label>
-            <select id="filter-year" name="year">
-              <option value="">All Years</option>
-            </select>
-          </div>
+        <a
+          href="../index.html#gallery"
+          class="detail-back__link"
+        >
 
-          <div class="search__field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
-              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-              <line x1="7" y1="7" x2="7.01" y2="7"></line>
-            </svg>
-            <label for="filter-category">Incident</label>
-            <select id="filter-category" name="category">
-              <option value="">All Categories</option>
-            </select>
-          </div>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
 
-          <div class="search__actions">
-            <button class="btn btn-gold" type="submit" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              Search
-            </button>
-            <button class="btn btn-outline" type="reset" id="search-clear">Clear</button>
-          </div>
-        </form>
-      </div>
-    </section>
+          Back to Memorial Gallery
 
-    <section class="stats" aria-label="Statistics">
-      <div class="container stats__grid">
-        <div class="stats__item">
-          <strong data-stat="people">0</strong>
-          <span>People Remembered</span>
-        </div>
-        <div class="stats__item">
-          <strong data-stat="incidents">0</strong>
-          <span>Recorded Incidents</span>
-        </div>
-        <div class="stats__item">
-          <strong data-stat="districts">0</strong>
-          <span>Districts Represented</span>
-        </div>
-        <div class="stats__item">
-          <strong data-stat="years">0</strong>
-          <span>Years Covered</span>
-        </div>
-      </div>
-    </section>
+        </a>
 
-    <!-- MEMORIAL GALLERY (Phase 4) -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
-        <header class="gallery__header">
-          <h2 id="gallery-title">Remembered Lives</h2>
-          <p class="gallery__intro">Select a card to read their memorial page.</p>
-          <p class="gallery__count" id="gallery-count" aria-live="polite"></p>
-        </header>
-
-        <p class="gallery__message" id="gallery-message" role="status" hidden></p>
-        <ul class="gallery__grid" id="gallery-grid"></ul>
-        <p class="gallery__empty" id="gallery-empty" hidden>No memorial records match your search. Please try a different name or clear the filters.</p>
-      </div>
-    </section>
-
-    <!-- MEMORIAL QUOTE (shown when its styles are added in Phase 11) -->
-    <section class="quote" id="in-memory" aria-label="In memory" hidden>
-      <div class="container">
-        <blockquote class="quote__text">
-          <p>They may be gone, but their memories live forever in our hearts.</p>
-        </blockquote>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER (shown when its styles are added in Phase 11) -->
-  <footer class="site-footer" hidden>
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <img src="assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory" width="220">
-        <p class="footer__tagline">Every Life Leaves a Memory.</p>
-      </div>
-      <nav class="footer__nav" aria-label="Footer navigation">
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="index.html#search">Search</a></li>
-          <li><a href="timeline.html">Timeline</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="contact.html#correction">Correction or Removal Request</a></li>
-        </ul>
       </nav>
+
+      <!-- Loading / Error Message -->
+      <div
+        id="detail-status"
+        class="detail-status"
+        role="status"
+      >
+        Loading memorial profile…
+      </div>
+
+      <!-- Memorial Profile -->
+      <article
+        id="memorial-profile"
+        class="profile"
+        hidden
+      >
+
+        <div class="profile__grid">
+
+          <!-- Photograph -->
+          <aside class="profile__media">
+
+            <div class="profile__photo-wrap">
+
+              <span
+                id="profile-number"
+                class="profile__badge"
+              ></span>
+
+              <img
+                id="profile-photo"
+                class="profile__photo"
+                src="../assets/images/placeholders/portrait-placeholder.svg"
+                alt=""
+              >
+
+            </div>
+
+            <p
+              id="profile-image-credit"
+              class="profile__credit"
+              hidden
+            ></p>
+
+          </aside>
+
+          <!-- Profile Information -->
+          <div class="profile__content">
+
+            <!-- Header -->
+            <div class="profile__header">
+
+              <span
+                id="profile-category"
+                class="profile__category"
+              ></span>
+
+              <h1
+                id="profile-name"
+                class="profile__name"
+              ></h1>
+
+              <p
+                id="profile-subtitle"
+                class="profile__subtitle"
+              ></p>
+
+            </div>
+
+            <!-- Personal Facts -->
+            <dl
+              class="profile__facts"
+              id="profile-facts"
+            ></dl>
+
+            <!-- Incident Description -->
+            <section
+              class="profile__story"
+              aria-labelledby="story-heading"
+            >
+
+              <h2
+                id="story-heading"
+                class="profile__section-title"
+              >
+                Incident & Memory
+              </h2>
+
+              <p
+                id="profile-description"
+                class="profile__description"
+              ></p>
+
+            </section>
+
+            <!-- News Source -->
+            <section
+              id="profile-source-box"
+              class="profile__source"
+              aria-labelledby="source-heading"
+              hidden
+            >
+
+              <h2
+                id="source-heading"
+                class="profile__section-title"
+              >
+                Verified News Source
+              </h2>
+
+              <p
+                id="profile-source-title"
+                class="profile__source-title"
+              ></p>
+
+              <p
+                id="profile-source-date"
+                class="profile__source-date"
+              ></p>
+
+              <a
+                id="profile-source-link"
+                class="btn btn-outline profile__source-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read Original Report
+              </a>
+
+            </section>
+
+            <!-- Correction Request -->
+            <div class="profile__correction">
+
+              <p>
+                See an error or want to request an update?
+
+                <a href="../contact.html#correction">
+                  Submit a correction or removal request
+                </a>.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
     </div>
-    <p class="footer__copy container">© <span data-year>2026</span> We Lost. All rights reserved.</p>
-  </footer>
+
+  </main>
 
 </body>
 </html>
