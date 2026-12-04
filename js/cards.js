@@ -100,6 +100,9 @@
 
     if (emptyEl) emptyEl.hidden = records.length > 0;
     updateCount(records.length);
+
+    // Tell other scripts (e.g. animations.js) that new cards are on the page
+    document.dispatchEvent(new CustomEvent('welost:cards-rendered', { detail: { count: records.length } }));
   }
 
   // For "Loading…" and error messages
