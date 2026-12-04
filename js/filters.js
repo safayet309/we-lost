@@ -1,5 +1,3 @@
-// js/filters.js
-
 const MemorialFilters = (() => {
   function extractYear(dateStr) {
     if (!dateStr || typeof dateStr !== "string") return null;
@@ -38,7 +36,6 @@ const MemorialFilters = (() => {
     const year = criteria.year || "";
     const category = criteria.category || "";
 
-    // মূল অ্যারে পরিবর্তন না করে ফিল্টার করা হচ্ছে, তাই ক্রনোলজিক্যাল অর্ডার ঠিক থাকবে
     return records.filter((record) => {
       const nameMatch =
         !query ||
