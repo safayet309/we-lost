@@ -1,7 +1,7 @@
 
 /**
  * We Lost — Admin Controller
- * Phase 10: Supabase Database + Storage
+ * Supabase Database + Storage
  */
 
 (function () {
@@ -15,6 +15,8 @@
   let currentRecord = null;
   let selectedPhoto = null;
   let currentPhotoUrl = "";
+  let currentMode = "add";
+  let previewObjectUrl = null;
 
   const $ = (selector) => document.querySelector(selector);
 
@@ -36,9 +38,15 @@
     if (!button) return;
 
     button.disabled = loading;
-    button.textContent = loading
-      ? "Please wait..."
-      : "Save memorial";
+
+    if (loading) {
+      button.textContent = "Please wait...";
+    } else {
+      button.textContent =
+        currentMode === "edit"
+          ? "Update memorial"
+          : "Save memorial";
+    }
   }
 
   function escapeHtml(value) {
@@ -347,6 +355,8 @@
     if (!form) return;
 
     const mode = document.body.dataset.mode || "add";
+    currentMode = mode;
+
     const params = new URLSearchParams(window.location.search);
     const recordId = params.get("id");
 
@@ -384,32 +394,39 @@
       }
 
       // Select and preview image.
-      photoInput.addEventListener("change", function () {
-        const file = photoInput.files?.[0];
+      if (photoInput) {
+        photoInput.addEventListener("change", function () {
+          const file = photoInput.files?.[0];
 
-        if (!file) return;
+          if (!file) return;
 
-        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-          showMessage("Please choose a JPG, PNG or WEBP image.", "error");
-          photoInput.value = "";
-          return;
-        }
+          if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            showMessage("Please choose a JPG, PNG or WEBP image.", "error");
+            photoInput.value = "";
+            return;
+          }
 
-        if (file.size > MAX_FILE_SIZE) {
-          showMessage("Image must be smaller than 8 MB.", "error");
-          photoInput.value = "";
-          return;
-        }
+          if (file.size > MAX_FILE_SIZE) {
+            showMessage("Image must be smaller than 8 MB.", "error");
+            photoInput.value = "";
+            return;
+          }
 
-        selectedPhoto = file;
+          selectedPhoto = file;
 
-        const previewUrl = URL.createObjectURL(file);
-        showPhoto(previewUrl);
+          // Clean up the previous temporary preview URL.
+          if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+          }
 
-        showMessage(
-          "Image selected. It will be converted to WEBP and uploaded when you save."
-        );
-      });
+          previewObjectUrl = URL.createObjectURL(file);
+          showPhoto(previewObjectUrl);
+
+          showMessage(
+            "Image selected. It will be converted to WEBP and uploaded when you save."
+          );
+        });
+      }
 
       // Save new or updated record.
       form.addEventListener("submit", async function (event) {
@@ -432,17 +449,13 @@
         }
       });
 
-      const heading = document.querySelector(
-        '#memorial-form button[type="submit"]'
-      );
-
-      if (heading) {
-        heading.textContent =
-          mode === "edit" ? "Update memorial" : "Save memorial";
-      }
+      setLoading(false);
 
     } catch (error) {
-      showMessage(error.message || "Admin access could not be verified.", "error");
+      showMessage(
+        error.message || "Admin access could not be verified.",
+        "error"
+      );
     }
   }
 
