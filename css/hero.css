@@ -1,0 +1,58 @@
+.hero {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-charcoal);
+  background-image:
+    linear-gradient(90deg, rgba(23, 25, 31, 0.95) 0%, rgba(23, 25, 31, 0.6) 45%, rgba(23, 25, 31, 0.05) 100%),
+    linear-gradient(180deg, transparent 75%, var(--color-charcoal) 100%),
+    url("../assets/images/hero-memorial-background.webp");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+.hero__content { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+
+.hero__title { margin-bottom: var(--space-2); }
+.hero__title::after {
+  content: "";
+  display: block;
+  width: 240px;
+  max-width: 60%;
+  height: 2px;
+  margin-top: var(--space-2);
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+.hero__tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  color: var(--color-gold);
+}
+
+.hero__intro {
+  max-width: 480px;
+  margin: var(--space-4) 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-gold);
+  color: var(--color-ivory);
+}
+
+.hero__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(23, 25, 31, 0.6);
+}
+.hero__count strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--color-ivory);
+}
+.hero__count span { font-size: var(--fs-sm); color: var(--color-gold); }
