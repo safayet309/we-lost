@@ -1,0 +1,22 @@
+.stats { padding: var(--space-5) 0; }
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.stats__item {
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+  background: var(--color-graphite);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.stats__item strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  color: var(--color-gold);
+}
+.stats__item span { font-size: var(--fs-sm); color: var(--color-gray); }
