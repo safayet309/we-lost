@@ -92,26 +92,6 @@
   }
 }
 
-/* Cause of Death Badge */
-.memorial-card__cause {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.65rem 0.85rem;
-
-  color: #F2B7A8;
-  background: #49302D;
-
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
-
-  overflow-wrap: anywhere;
-}
-
 /* Square Photograph */
 .memorial-card__photo {
   position: relative;
@@ -129,12 +109,29 @@
   object-position: center center;
 }
 
+/* Cause of Death — Text Only */
+.memorial-card__cause {
+  margin: var(--space-3) var(--space-3) 0;
+  padding: 0;
+
+  color: #F2B7A8;
+  background: transparent;
+  border: none;
+
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
 /* Card Information */
 .memorial-card__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
 }
 
 .memorial-card__name {
@@ -174,7 +171,7 @@
   }
 
   .memorial-card__cause {
-    padding: 0.55rem 0.5rem;
+    margin: var(--space-2) var(--space-2) 0;
     font-size: 0.72rem;
   }
 
