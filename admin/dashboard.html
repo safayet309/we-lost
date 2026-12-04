@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191F">
+  <title>Dashboard | We Lost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/data.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>We Lost</span></a>
+    <div class="topbar-right"><span class="preview-label">ADMIN PREVIEW</span><a class="text-link" href="../index.html">View website ↗</a></div>
+  </header>
+  <main class="admin-shell">
+    <div class="page-heading">
+      <div><p class="eyebrow">MEMORIAL ARCHIVE</p><h1>Dashboard</h1><p class="muted">Manage the people and stories shown on your website.</p></div>
+      <a class="button button-primary" href="add-record.html">＋ Add new record</a>
+    </div>
+    <div class="notice notice-wide"><strong>Preview mode:</strong> Existing records are read-only here. New and edited entries are saved as temporary drafts in this browser only. Server saving, image upload and secure login will be enabled in Phase 10.</div>
+    <section class="stats-grid" aria-label="Archive summary">
+      <article class="stat-card"><span class="stat-label">Website records</span><strong id="stat-total">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Published</span><strong id="stat-published">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Local drafts</span><strong id="stat-drafts">0</strong></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Existing records</h2><p class="muted">Information currently loaded from the memorial archive.</p></div><input class="search-input" id="record-search" type="search" placeholder="Search by name or district" aria-label="Search records"></div>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Date of death</th><th>District</th><th>Status</th><th>Action</th></tr></thead><tbody id="records-table"><tr><td colspan="5" class="table-message">Loading records…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Saved local drafts</h2><p class="muted">These drafts are not yet published on the website.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Last updated</th><th>Action</th></tr></thead><tbody id="drafts-table"><tr><td colspan="4" class="table-message">No local drafts yet.</td></tr></tbody></table></div>
+    </section>
+    <p class="footer-note">We Lost · Every Life Leaves a Memory</p>
+  </main>
+</body>
+</html>
