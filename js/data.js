@@ -1,13 +1,23 @@
 
-/* data.js
-   Central data manager for We Lost.
-   Provides JSON loading, image paths, detail URLs and date formatting.
-*/
+/*
+ * We Lost — Central Data Manager
+ *
+ * Data source: Supabase Database
+ * Public website: Published memorials only
+ *
+ * This file provides:
+ * - getAll()
+ * - isValidDate()
+ * - formatDate()
+ * - photoUrl()
+ * - detailUrl()
+ * - placeholderUrl
+ */
 
 const WeLostData = (() => {
   "use strict";
 
-  // Find the project root automatically.
+  // Project root directory.
   const scriptElement = document.currentScript;
 
   const scriptUrl = scriptElement && scriptElement.src
@@ -15,9 +25,6 @@ const WeLostData = (() => {
     : new URL("js/data.js", window.location.href).href;
 
   const projectRoot = new URL("../", scriptUrl);
-
-  // JSON data location.
-  const dataUrl = new URL("data/memorials.json", projectRoot).href;
 
   // Default placeholder photograph.
   const placeholderUrl = new URL(
@@ -31,7 +38,9 @@ const WeLostData = (() => {
       return false;
     }
 
-    const match = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const match = dateStr.trim().match(
+      /^(\d{4})-(\d{2})-(\d{2})$/
+    );
 
     if (!match) return false;
 
@@ -39,7 +48,9 @@ const WeLostData = (() => {
     const month = Number(match[2]);
     const day = Number(match[3]);
 
-    const date = new Date(Date.UTC(year, month - 1, day));
+    const date = new Date(
+      Date.UTC(year, month - 1, day)
+    );
 
     return (
       date.getUTCFullYear() === year &&
@@ -54,9 +65,13 @@ const WeLostData = (() => {
       return "Date unknown";
     }
 
-    const [year, month, day] = dateStr.split("-").map(Number);
+    const [year, month, day] = dateStr
+      .split("-")
+      .map(Number);
 
-    const date = new Date(Date.UTC(year, month - 1, day));
+    const date = new Date(
+      Date.UTC(year, month - 1, day)
+    );
 
     return date.toLocaleDateString("en-US", {
       year: "numeric",
@@ -70,13 +85,17 @@ const WeLostData = (() => {
   function photoUrl(record) {
     const photo = record && record.photograph_url;
 
-    if (!photo || typeof photo !== "string" || !photo.trim()) {
+    if (
+      !photo ||
+      typeof photo !== "string" ||
+      !photo.trim()
+    ) {
       return placeholderUrl;
     }
 
     const value = photo.trim();
 
-    // External or special image URLs.
+    // Supabase public image URLs and other external URLs.
     if (/^(https?:\/\/|data:|blob:)/i.test(value)) {
       return value;
     }
@@ -87,54 +106,67 @@ const WeLostData = (() => {
     }
 
     // Local project paths.
-    return new URL(value.replace(/^\.\/+/, ""), projectRoot).href;
+    return new URL(
+      value.replace(/^\.\/+/, ""),
+      projectRoot
+    ).href;
   }
 
   // Generate the individual memorial page URL.
   function detailUrl(slug) {
-    if (!slug || typeof slug !== "string") {
-      return new URL("memorial/", projectRoot).href;
-    }
-
     const url = new URL("memorial/", projectRoot);
-    url.searchParams.set("slug", slug);
+
+    if (slug && typeof slug === "string") {
+      url.searchParams.set("slug", slug);
+    }
 
     return url.href;
   }
 
-  // Load memorial records from JSON.
+  // Load published memorial records from Supabase.
   async function getAll() {
-    const response = await fetch(dataUrl, {
-      cache: "no-store"
-    });
+    const supabaseClient = window.WeLostSupabase;
 
-    if (!response.ok) {
+    if (
+      !supabaseClient ||
+      typeof supabaseClient.from !== "function"
+    ) {
       throw new Error(
-        "Failed to load memorials.json. HTTP Status: " +
-        response.status
+        "Supabase is not connected. Please check the Supabase SDK and client script."
       );
     }
 
-    const payload = await response.json();
+    const { data, error } = await supabaseClient
+      .from("memorials")
+      .select("*")
+      .eq("is_published", true);
 
-    let records = [];
+    if (error) {
+      console.error(
+        "We Lost: Supabase data loading error:",
+        error
+      );
 
-    if (Array.isArray(payload)) {
-      records = payload;
-    } else if (payload && Array.isArray(payload.records)) {
-      records = payload.records;
-    } else if (payload && Array.isArray(payload.memorials)) {
-      records = payload.memorials;
-    } else {
-      throw new Error("Invalid memorial data structure.");
+      throw new Error(
+        "Could not load published memorials from the database. Please check your Supabase connection and database permissions."
+      );
     }
 
-    return records.filter((record) => {
+    if (!Array.isArray(data)) {
+      throw new Error(
+        "Supabase returned an invalid memorial data structure."
+      );
+    }
+
+    // Keep only valid public memorial records.
+    return data.filter(function (record) {
       return (
         record &&
         typeof record === "object" &&
-        record.id &&
-        record.full_name
+        record.id !== undefined &&
+        record.id !== null &&
+        record.full_name &&
+        typeof record.full_name === "string"
       );
     });
   }
@@ -149,3 +181,6 @@ const WeLostData = (() => {
   };
 
 })();
+
+// Make the data manager available to other scripts.
+window.WeLostData = WeLostData;
