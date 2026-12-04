@@ -1,6 +1,5 @@
 const MemorialSearch = (() => {
   let allSortedRecords = [];
-  let onResultsUpdate = null;
 
   function populateSelect(selectEl, items, defaultLabel) {
     if (!selectEl) return;
@@ -62,14 +61,13 @@ const MemorialSearch = (() => {
 
     updateUIState(filteredRecords.length, allSortedRecords.length, isFiltered);
 
-    if (typeof onResultsUpdate === "function") {
-      onResultsUpdate(filteredRecords);
+    if (filteredRecords.length > 0 && typeof WeLostCards !== "undefined") {
+      WeLostCards.render(filteredRecords, allSortedRecords.length);
     }
   }
 
-  function init(sortedRecords, renderCallback) {
+  function init(sortedRecords) {
     allSortedRecords = Array.isArray(sortedRecords) ? sortedRecords : [];
-    onResultsUpdate = renderCallback;
 
     const options = MemorialFilters.getFilterOptions(allSortedRecords);
     populateSelect(
@@ -112,6 +110,11 @@ const MemorialSearch = (() => {
 
     updateUIState(allSortedRecords.length, allSortedRecords.length, false);
   }
+
+  document.addEventListener("welost:ready", (e) => {
+    const records = (e.detail && e.detail.records) || (window.WeLostApp && window.WeLostApp.records) || [];
+    init(records);
+  });
 
   return {
     init,
