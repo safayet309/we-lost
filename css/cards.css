@@ -47,11 +47,8 @@
   margin: 0 auto;
   padding: 0;
   display: grid;
-
-  /* Smaller and centered cards */
   grid-template-columns: repeat(3, minmax(0, 260px));
   justify-content: center;
-
   gap: var(--space-4);
 }
 
@@ -73,7 +70,6 @@
   background: var(--color-graphite);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-
   box-shadow: var(--shadow-card);
 
   transition:
@@ -96,12 +92,31 @@
   }
 }
 
+/* Cause of Death Badge */
+.memorial-card__cause {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+
+  color: #F2B7A8;
+  background: #49302D;
+
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+
+  overflow-wrap: anywhere;
+}
+
 /* Square Photograph */
 .memorial-card__photo {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-
   background: var(--color-charcoal);
   overflow: hidden;
 }
@@ -110,27 +125,8 @@
   display: block;
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center center;
-}
-
-/* Number Badge */
-.memorial-card__badge {
-  position: absolute;
-  top: 0.7rem;
-  left: 0.7rem;
-
-  padding: 0.15rem 0.7rem;
-
-  font-size: var(--fs-sm);
-  font-weight: 600;
-
-  color: var(--color-charcoal);
-  background: var(--color-gold);
-
-  border-radius: var(--radius-pill);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 /* Card Information */
@@ -138,13 +134,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-
   padding: var(--space-3);
 }
 
 .memorial-card__name {
+  margin: 0;
   font-size: var(--fs-md);
-  line-height: 1.25;
+  line-height: 1.3;
+  font-weight: 600;
 
   overflow: hidden;
   display: -webkit-box;
@@ -153,17 +150,37 @@
 }
 
 .memorial-card__meta {
+  margin: 0;
   font-size: var(--fs-sm);
   color: var(--color-gold);
-
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  line-height: 1.5;
 }
 
-.memorial-card__place {
-  color: var(--color-gray);
+/* Responsive Layout */
+@media (max-width: 850px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .memorial-card__body {
+    padding: var(--space-2);
+  }
+
+  .memorial-card__cause {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .memorial-card__name {
+    font-size: var(--fs-sm);
+  }
 }
 
 /* Reduced Motion */
