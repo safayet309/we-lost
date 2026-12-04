@@ -1,0 +1,51 @@
+
+/* animations.css
+   We Lost — Smooth and lightweight animations.
+*/
+
+/* Default card state */
+.gallery__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cards waiting to enter the viewport */
+.gallery__item.will-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Visible cards */
+.gallery__item.will-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth image appearance */
+.memorial-card__img {
+  transition: transform 500ms ease;
+}
+
+@media (hover: hover) {
+  .memorial-card:hover .memorial-card__img {
+    transform: scale(1.035);
+  }
+}
+
+/* Respect user's reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item,
+  .gallery__item.will-reveal,
+  .gallery__item.will-reveal.is-visible,
+  .memorial-card__img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
