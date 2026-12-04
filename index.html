@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Scripts (order matters: data first, main last). Files that are still empty are fine. -->
+  <!-- Scripts (order matters: data first, main last) -->
   <script src="js/data.js" defer></script>
   <script src="js/sorting.js" defer></script>
   <script src="js/cards.js" defer></script>
@@ -73,6 +73,69 @@
       </div>
     </section>
 
+    <!-- SEARCH & FILTER (Phase 6 — Positioned directly below Hero as in reference) -->
+    <section class="search" id="search" aria-labelledby="search-title">
+      <div class="container">
+        <h2 class="search__title" id="search-title">Find a Memorial</h2>
+        <form class="search__form" id="search-form" role="search" novalidate>
+          <div class="search__field search__field--name">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-muted, #96969C);">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-name">Name</label>
+            <input type="search" id="search-name" name="name" placeholder="Search by name..." autocomplete="off">
+          </div>
+
+          <div class="search__field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <label for="filter-district">District</label>
+            <select id="filter-district" name="district">
+              <option value="">All Districts</option>
+            </select>
+          </div>
+
+          <div class="search__field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <label for="filter-year">Year</label>
+            <select id="filter-year" name="year">
+              <option value="">All Years</option>
+            </select>
+          </div>
+
+          <div class="search__field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-right:8px; color:var(--color-text, #F4EDE2);">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <label for="filter-category">Incident</label>
+            <select id="filter-category" name="category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+
+          <div class="search__actions">
+            <button class="btn btn-gold" type="submit" style="display:inline-flex; align-items:center; gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Search
+            </button>
+            <button class="btn btn-outline" type="reset" id="search-clear">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <section class="stats" aria-label="Statistics">
       <div class="container stats__grid">
         <div class="stats__item">
@@ -91,35 +154,6 @@
           <strong data-stat="years">0</strong>
           <span>Years Covered</span>
         </div>
-      </div>
-    </section>
-
-    <!-- SEARCH & FILTER (Phase 6) -->
-    <section class="search" id="search" aria-labelledby="search-title">
-      <div class="container">
-        <h2 class="search__title" id="search-title">Find a Memorial</h2>
-        <form class="search__form" id="search-form" role="search" novalidate>
-          <div class="search__field search__field--name">
-            <label for="search-name">Name</label>
-            <input type="search" id="search-name" name="name" placeholder="Search by name" autocomplete="off">
-          </div>
-          <div class="search__field">
-            <label for="filter-district">District</label>
-            <select id="filter-district" name="district"><option value="">All districts</option></select>
-          </div>
-          <div class="search__field">
-            <label for="filter-year">Year</label>
-            <select id="filter-year" name="year"><option value="">All years</option></select>
-          </div>
-          <div class="search__field">
-            <label for="filter-category">Incident</label>
-            <select id="filter-category" name="category"><option value="">All incidents</option></select>
-          </div>
-          <div class="search__actions">
-            <button class="btn btn-gold" type="submit">Search</button>
-            <button class="btn btn-outline" type="reset" id="search-clear">Clear</button>
-          </div>
-        </form>
       </div>
     </section>
 
