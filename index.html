@@ -23,7 +23,16 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Scripts (order matters: data first, main last) -->
+ 
+  <!-- Scripts: Supabase first, then website data and other scripts -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    defer>
+  </script>
+
+  <script src="js/supabase-client.js" defer></script>
+
   <script src="js/data.js" defer></script>
   <script src="js/sorting.js" defer></script>
   <script src="js/cards.js" defer></script>
@@ -32,6 +41,7 @@
   <script src="js/animations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
+
 </head>
 <body>
 
