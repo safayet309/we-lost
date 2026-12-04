@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191F">
+  <title>Edit Memorial | We Lost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/data.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-page="form" data-mode="edit">
+  <header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">✦</span><span>We Lost</span></a><div class="topbar-right"><span class="preview-label">ADMIN PREVIEW</span><a class="text-link" href="dashboard.html">← Dashboard</a></div></header>
+  <main class="admin-shell form-shell">
+    <div class="page-heading"><div><p class="eyebrow">MEMORIAL ARCHIVE</p><h1>Edit memorial</h1><p class="muted">Review and prepare changes to an existing record.</p></div></div>
+    <div class="notice notice-wide">Preview mode: the original website record will not be changed yet. Your edits are saved as a local draft until the Supabase connection is implemented in Phase 10.</div>
+    <form id="memorial-form" class="panel form-panel" novalidate>
+      <div class="form-section"><h2>Personal information</h2><div class="form-grid">
+        <label class="field field-full">Full name <span class="required">*</span><input name="full_name" required maxlength="160"></label>
+        <label class="field">Date of death<input name="death_date" type="date"></label><label class="field">Time of death<input name="death_time" type="time"></label>
+        <label class="field">Hometown<input name="hometown" maxlength="160"></label><label class="field">District<input name="district" maxlength="100"></label>
+        <label class="field field-full">Place of incident<input name="death_location" maxlength="240"></label>
+      </div></div>
+      <div class="form-section"><h2>Photograph</h2><label class="field">Choose a replacement photograph<input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="photo-preview" id="photo-preview"><span>Current image preview will appear here</span></div><p class="field-help">JPG, PNG or WEBP. The server upload and WEBP conversion will be connected in Phase 10.</p></div>
+      <div class="form-section"><h2>Incident details</h2><div class="form-grid">
+        <label class="field">Cause of death<input name="cause_of_death" maxlength="160"></label>
+        <label class="field">Incident category<select name="incident_category"><option value="">Select category</option><option>Road Accident</option><option>Rail Accident</option><option>Water Transport Accident</option><option>Natural Disaster</option><option>Fire</option><option>Violence</option><option>Other</option></select></label>
+        <label class="field field-full">Incident description<textarea name="incident_description" rows="5" maxlength="3000"></textarea></label>
+      </div></div>
+      <div class="form-section"><h2>Sources and permissions</h2><div class="form-grid">
+        <label class="field">Source title<input name="source_title" maxlength="200"></label><label class="field">Source publication date<input name="source_publication_date" type="date"></label>
+        <label class="field field-full">Source URL<input name="source_url" type="url" placeholder="https://..."></label>
+        <label class="field">Image credit<input name="image_credit" maxlength="200"></label>
+        <label class="field">Image permission<select name="image_permission_status"><option value="unknown">Not confirmed</option><option value="permission_granted">Permission granted</option><option value="public_domain">Public domain</option><option value="not_applicable">Not applicable</option></select></label>
+        <label class="field">Verification status<select name="verification_status"><option value="unverified">Unverified</option><option value="verified">Verified</option><option value="demo">Demo</option></select></label>
+        <label class="field">Publication status<select name="is_published"><option value="false">Save as unpublished</option><option value="true">Published</option></select></label>
+      </div></div>
+      <div class="form-actions"><a class="button button-quiet" href="dashboard.html">Cancel</a><button class="button button-primary" type="submit">Save changes as draft</button></div>
+      <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+    </form>
+    <p class="footer-note">We Lost · Every Life Leaves a Memory</p>
+  </main>
+</body>
+</html>
