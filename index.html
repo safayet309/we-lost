@@ -3,18 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>We Lost</title>
-  <meta name="description" content="We Lost — Every Life Leaves a Memory.">
+  <title>We Lost — Every Life Leaves a Memory</title>
+  <meta name="description" content="A digital memorial preserving the memories of people who lost their lives in Bangladesh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/statistics.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main class="phase1-test">
-    <h1>We Lost</h1>
-    <p>Phase 1 test page</p>
-    <p id="status">JavaScript এখনো লোড হয়নি…</p>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="nav__logo" href="index.html" aria-label="We Lost home">
+        <img src="assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory">
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#search">Search</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav__mobile-only"><a href="index.html#in-memory">In Memory</a></li>
+      </ul>
+
+      <a class="btn btn-outline nav__memory" href="index.html#in-memory">In Memory</a>
+
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <h1 class="hero__title">We Lost</h1>
+        <p class="hero__tagline">Every Life Leaves a Memory.</p>
+        <p class="hero__intro">
+          A digital memorial preserving the memories of people who lost their lives in Bangladesh due to accidents, disasters, violence, and other tragic events.
+        </p>
+        <div class="hero__count">
+          <strong data-stat="people">0</strong>
+          <span>Lives Remembered</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Statistics">
+      <div class="container stats__grid">
+        <div class="stats__item">
+          <strong data-stat="people">0</strong>
+          <span>People Remembered</span>
+        </div>
+        <div class="stats__item">
+          <strong data-stat="incidents">0</strong>
+          <span>Recorded Incidents</span>
+        </div>
+        <div class="stats__item">
+          <strong data-stat="districts">0</strong>
+          <span>Districts Represented</span>
+        </div>
+        <div class="stats__item">
+          <strong data-stat="years">0</strong>
+          <span>Years Covered</span>
+        </div>
+      </div>
+    </section>
   </main>
+
 </body>
 </html>
