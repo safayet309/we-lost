@@ -1,12 +1,12 @@
-/* Search & Filter Bar — Matched to Reference Design */
+ /* Search & Filter Bar — Modern Dark Single-Row Design */
 .search {
   position: relative;
-  z-index: 10;
-  margin-top: -1.75rem;
+  z-index: 20;
+  margin-top: -2rem;
   margin-bottom: 2.5rem;
 }
 
-/* ছবির মতো ক্লিন লুক রাখতে আলাদা শিরোনাম ও লেবেল ভিজ্যুয়ালি হাইড রাখা হলো (স্ক্রিন রিডারের জন্য থাকবে) */
+/* "Find a Memorial" ও আলাদা লেবেলগুলো হাইড করে ছবির মতো ক্লিন লুক দেওয়া */
 .search__title,
 .search__field label {
   position: absolute;
@@ -22,56 +22,65 @@
 
 .search__form {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  background-color: rgba(37, 40, 50, 0.95);
-  border: 1px solid rgba(217, 197, 161, 0.25);
+  background-color: #1F222B;
+  border: 1px solid rgba(217, 197, 161, 0.22);
   border-radius: 14px;
-  padding: 0.5rem 0.65rem;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
+  padding: 0.55rem 0.75rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 .search__field {
-  position: relative;
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  padding: 0 0.9rem;
+  padding: 0 1rem;
 }
 
 .search__field--name {
-  flex: 1.5;
+  flex: 1.6;
 }
 
-/* ফিল্ডগুলোর মাঝখানের চিকন দাগ (Vertical Divider) */
+/* প্রতিটি ফিল্ডের মাঝখানে চিকন ভার্টিক্যাল দাগ */
 .search__field + .search__field {
-  border-left: 1px solid rgba(217, 197, 161, 0.18);
+  border-left: 1px solid rgba(217, 197, 161, 0.16);
 }
 
+/* সাদা ব্যাকগ্রাউন্ড ও বর্ডার পুরোপুরি রিমুভ */
 .search__field input,
 .search__field select {
   width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--color-text, #F4EDE2);
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #F4EDE2;
   font-family: inherit;
   font-size: 0.92rem;
-  padding: 0.6rem 0.25rem;
+  padding: 0.55rem 0.25rem;
   outline: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .search__field input::placeholder {
-  color: var(--color-muted, #96969C);
+  color: #96969C;
 }
 
+/* ড্রপডাউনের ডানপাশে কাস্টম সোনালি/সাদা অ্যারো */
 .search__field select {
   cursor: pointer;
-  color: var(--color-text, #F4EDE2);
+  padding-right: 1.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2396969C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.2rem center !important;
 }
 
 .search__field select option {
-  background-color: var(--color-bg, #17191F);
-  color: var(--color-text, #F4EDE2);
+  background-color: #17191F;
+  color: #F4EDE2;
 }
 
 .search__actions {
@@ -79,45 +88,45 @@
   align-items: center;
   gap: 0.5rem;
   margin-left: 0.5rem;
+  flex-shrink: 0;
 }
 
 /* ছবির মতো সোনালি পিল (Pill) Search বাটন */
 .search__actions .btn-gold {
-  background-color: var(--color-gold, #D9C5A1);
-  color: var(--color-bg, #17191F);
+  background-color: #D9C5A1;
+  color: #17191F;
   border: none;
   border-radius: 999px;
   padding: 0.65rem 1.5rem;
   font-weight: 600;
   font-size: 0.92rem;
   cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .search__actions .btn-gold:hover {
-  opacity: 0.92;
+  background-color: #E5D4B3;
   transform: translateY(-1px);
 }
 
 /* Clear বাটন */
 .search__actions .btn-outline {
   background: transparent;
-  color: var(--color-muted, #96969C);
-  border: 1px solid rgba(150, 150, 156, 0.3);
+  color: #96969C;
+  border: 1px solid rgba(217, 197, 161, 0.25);
   border-radius: 999px;
   padding: 0.6rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
-  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .search__actions .btn-outline:hover {
-  color: var(--color-text, #F4EDE2);
-  border-color: var(--color-gold, #D9C5A1);
+  color: #F4EDE2;
+  border-color: #D9C5A1;
 }
 
-/* মোবাইল ও ট্যাবলেট রেসপন্সিভ */
+/* মোবাইল ও ছোট স্ক্রিনের জন্য */
 @media (max-width: 900px) {
   .search {
     margin-top: 1rem;
@@ -126,18 +135,18 @@
   .search__form {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
-    padding: 1rem;
+    gap: 0.4rem;
+    padding: 0.9rem;
   }
 
   .search__field {
-    padding: 0.25rem 0;
+    padding: 0.35rem 0.25rem;
   }
 
   .search__field + .search__field {
     border-left: none;
-    border-top: 1px solid rgba(217, 197, 161, 0.15);
-    padding-top: 0.6rem;
+    border-top: 1px solid rgba(217, 197, 161, 0.14);
+    padding-top: 0.65rem;
   }
 
   .search__actions {
@@ -147,5 +156,6 @@
 
   .search__actions .btn-gold {
     flex: 1;
+    justify-content: center;
   }
 }
