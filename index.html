@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Styles (order matters: variables first, responsive last) -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/global.css">
@@ -15,7 +17,19 @@
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/statistics.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Scripts (order matters: data first, main last). Files that are still empty are fine. -->
+  <script src="js/data.js" defer></script>
+  <script src="js/sorting.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/animations.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -79,7 +93,82 @@
         </div>
       </div>
     </section>
+
+    <!-- SEARCH & FILTER (Phase 6). Hidden for now; search.js will switch it on.
+         The dropdown options are filled by JavaScript from the real data. -->
+    <section class="search" id="search" aria-labelledby="search-title" hidden>
+      <div class="container">
+        <h2 class="search__title" id="search-title">Find a Memorial</h2>
+        <form class="search__form" id="search-form" role="search" novalidate>
+          <div class="search__field search__field--name">
+            <label for="search-name">Name</label>
+            <input type="search" id="search-name" name="name" placeholder="Search by name" autocomplete="off">
+          </div>
+          <div class="search__field">
+            <label for="filter-district">District</label>
+            <select id="filter-district" name="district"><option value="">All districts</option></select>
+          </div>
+          <div class="search__field">
+            <label for="filter-year">Year</label>
+            <select id="filter-year" name="year"><option value="">All years</option></select>
+          </div>
+          <div class="search__field">
+            <label for="filter-category">Incident</label>
+            <select id="filter-category" name="category"><option value="">All incidents</option></select>
+          </div>
+          <div class="search__actions">
+            <button class="btn btn-gold" type="submit">Search</button>
+            <button class="btn btn-outline" type="reset" id="search-clear">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MEMORIAL GALLERY (Phase 4) -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="gallery__header">
+          <h2 id="gallery-title">Remembered Lives</h2>
+          <p class="gallery__intro">Select a card to read their memorial page.</p>
+          <p class="gallery__count" id="gallery-count" aria-live="polite"></p>
+        </header>
+
+        <p class="gallery__message" id="gallery-message" role="status" hidden></p>
+        <ul class="gallery__grid" id="gallery-grid"></ul>
+        <p class="gallery__empty" id="gallery-empty" hidden>No memorial records match your search. Please try a different name or clear the filters.</p>
+      </div>
+    </section>
+
+    <!-- MEMORIAL QUOTE (shown when its styles are added in Phase 11) -->
+    <section class="quote" id="in-memory" aria-label="In memory" hidden>
+      <div class="container">
+        <blockquote class="quote__text">
+          <p>They may be gone, but their memories live forever in our hearts.</p>
+        </blockquote>
+      </div>
+    </section>
   </main>
+
+  <!-- FOOTER (shown when its styles are added in Phase 11) -->
+  <footer class="site-footer" hidden>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory" width="220">
+        <p class="footer__tagline">Every Life Leaves a Memory.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#search">Search</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="contact.html#correction">Correction or Removal Request</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer__copy container">© <span data-year>2026</span> We Lost. All rights reserved.</p>
+  </footer>
 
 </body>
 </html>
