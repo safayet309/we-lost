@@ -1,42 +1,378 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191F">
+
   <title>Dashboard | We Lost</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="admin.css">
-  <script src="../js/data.js" defer></script>
-  <script src="admin.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
 </head>
-<body data-page="dashboard">
+
+<body>
+
   <header class="topbar">
-    <a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>We Lost</span></a>
-    <div class="topbar-right"><span class="preview-label">ADMIN PREVIEW</span><a class="text-link" href="../index.html">View website ↗</a></div>
-  </header>
-  <main class="admin-shell">
-    <div class="page-heading">
-      <div><p class="eyebrow">MEMORIAL ARCHIVE</p><h1>Dashboard</h1><p class="muted">Manage the people and stories shown on your website.</p></div>
-      <a class="button button-primary" href="add-record.html">＋ Add new record</a>
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">✦</span>
+      <span>We Lost</span>
+    </a>
+
+    <div class="topbar-right">
+      <span class="preview-label">ADMIN PANEL</span>
+      <a class="text-link" href="../index.html">View website ↗</a>
+      <button class="button button-quiet" id="logout-button" type="button">
+        Logout
+      </button>
     </div>
-    <div class="notice notice-wide"><strong>Preview mode:</strong> Existing records are read-only here. New and edited entries are saved as temporary drafts in this browser only. Server saving, image upload and secure login will be enabled in Phase 10.</div>
+  </header>
+
+  <main class="admin-shell">
+
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">MEMORIAL ARCHIVE</p>
+        <h1>Dashboard</h1>
+        <p class="muted">
+          Manage the people and stories shown on your website.
+        </p>
+      </div>
+
+      <a class="button button-primary" href="add-record.html">
+        ＋ Add new record
+      </a>
+    </div>
+
+    <div class="notice notice-wide">
+      <strong>Database connected:</strong>
+      Memorial records are loaded from your Supabase project.
+    </div>
+
+    <p id="dashboard-feedback" class="form-feedback"
+       role="status" aria-live="polite"></p>
+
     <section class="stats-grid" aria-label="Archive summary">
-      <article class="stat-card"><span class="stat-label">Website records</span><strong id="stat-total">—</strong></article>
-      <article class="stat-card"><span class="stat-label">Published</span><strong id="stat-published">—</strong></article>
-      <article class="stat-card"><span class="stat-label">Local drafts</span><strong id="stat-drafts">0</strong></article>
+
+      <article class="stat-card">
+        <span class="stat-label">Total records</span>
+        <strong id="stat-total">—</strong>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Published</span>
+        <strong id="stat-published">—</strong>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Unpublished</span>
+        <strong id="stat-unpublished">—</strong>
+      </article>
+
     </section>
+
     <section class="panel">
-      <div class="panel-heading"><div><h2>Existing records</h2><p class="muted">Information currently loaded from the memorial archive.</p></div><input class="search-input" id="record-search" type="search" placeholder="Search by name or district" aria-label="Search records"></div>
-      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Date of death</th><th>District</th><th>Status</th><th>Action</th></tr></thead><tbody id="records-table"><tr><td colspan="5" class="table-message">Loading records…</td></tr></tbody></table></div>
+
+      <div class="panel-heading">
+        <div>
+          <h2>Memorial records</h2>
+          <p class="muted">
+            Records currently stored in Supabase.
+          </p>
+        </div>
+
+        <input
+          class="search-input"
+          id="record-search"
+          type="search"
+          placeholder="Search by name or district"
+          aria-label="Search records"
+        >
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date of death</th>
+              <th>District</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="records-table">
+            <tr>
+              <td colspan="5" class="table-message">
+                Checking administrator access...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
     </section>
-    <section class="panel">
-      <div class="panel-heading"><div><h2>Saved local drafts</h2><p class="muted">These drafts are not yet published on the website.</p></div></div>
-      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Last updated</th><th>Action</th></tr></thead><tbody id="drafts-table"><tr><td colspan="4" class="table-message">No local drafts yet.</td></tr></tbody></table></div>
-    </section>
-    <p class="footer-note">We Lost · Every Life Leaves a Memory</p>
+
+    <p class="footer-note">
+      We Lost · Every Life Leaves a Memory
+    </p>
+
   </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      "use strict";
+
+      const supabaseClient = window.WeLostSupabase;
+
+      const tableBody = document.getElementById("records-table");
+      const feedback = document.getElementById("dashboard-feedback");
+      const searchInput = document.getElementById("record-search");
+      const logoutButton = document.getElementById("logout-button");
+
+      let records = [];
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+          }[char];
+        });
+      }
+
+      function formatDate(value) {
+        if (!value) return "Unknown";
+
+        const date = new Date(value + "T00:00:00");
+
+        if (Number.isNaN(date.getTime())) return "Unknown";
+
+        return date.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function showError(message) {
+        feedback.textContent = message;
+        feedback.style.color = "#d98d83";
+      }
+
+      function updateStats() {
+        const published = records.filter(function (record) {
+          return record.is_published === true;
+        }).length;
+
+        document.getElementById("stat-total").textContent =
+          records.length;
+
+        document.getElementById("stat-published").textContent =
+          published;
+
+        document.getElementById("stat-unpublished").textContent =
+          records.length - published;
+      }
+
+      function renderRecords(list) {
+        if (!list.length) {
+          tableBody.innerHTML =
+            '<tr><td colspan="5" class="table-message">' +
+            'No memorial records found.' +
+            '</td></tr>';
+          return;
+        }
+
+        tableBody.innerHTML = list.map(function (record) {
+          const status = record.is_published
+            ? "Published"
+            : "Unpublished";
+
+          return `
+            <tr>
+              <td>${escapeHTML(record.full_name || "Unnamed")}</td>
+
+              <td>${escapeHTML(formatDate(record.death_date))}</td>
+
+              <td>${escapeHTML(record.district || "—")}</td>
+
+              <td>
+                <span class="status">
+                  ${status}
+                </span>
+              </td>
+
+              <td>
+                <div class="draft-actions">
+                  <a
+                    class="small-link"
+                    href="edit-record.html?id=${encodeURIComponent(record.id)}"
+                  >
+                    Edit
+                  </a>
+
+                  <button
+                    class="small-button"
+                    type="button"
+                    data-delete-id="${escapeHTML(record.id)}"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      async function loadRecords() {
+        tableBody.innerHTML =
+          '<tr><td colspan="5" class="table-message">' +
+          'Loading records...' +
+          '</td></tr>';
+
+        const { data, error } = await supabaseClient
+          .from("memorials")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw error;
+        }
+
+        records = data || [];
+
+        updateStats();
+        renderRecords(records);
+      }
+
+      // Supabase client check
+      if (!supabaseClient) {
+        showError("Supabase connection is unavailable.");
+        return;
+      }
+
+      // Check current login session
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      const user = sessionData.session.user;
+
+      // Only admin users can enter the dashboard
+      if (user.app_metadata?.role !== "admin") {
+        await supabaseClient.auth.signOut();
+        window.location.replace("login.html");
+        return;
+      }
+
+      // Load Supabase records
+      try {
+        await loadRecords();
+      } catch (error) {
+        showError(
+          "Could not load records: " + error.message
+        );
+      }
+
+      // Search records
+      searchInput.addEventListener("input", function () {
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        const filtered = records.filter(function (record) {
+          return [
+            record.full_name,
+            record.district,
+            record.hometown
+          ].join(" ").toLowerCase().includes(keyword);
+        });
+
+        renderRecords(filtered);
+      });
+
+      // Delete a record
+      tableBody.addEventListener("click", async function (event) {
+        const button = event.target.closest("[data-delete-id]");
+
+        if (!button) return;
+
+        const recordId = button.dataset.deleteId;
+
+        const confirmed = window.confirm(
+          "Are you sure you want to delete this memorial record? This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = "Deleting...";
+
+        const { error } = await supabaseClient
+          .from("memorials")
+          .delete()
+          .eq("id", recordId);
+
+        if (error) {
+          showError("Delete failed: " + error.message);
+          button.disabled = false;
+          button.textContent = "Delete";
+          return;
+        }
+
+        records = records.filter(function (record) {
+          return record.id !== recordId;
+        });
+
+        updateStats();
+
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        renderRecords(records.filter(function (record) {
+          return [
+            record.full_name,
+            record.district,
+            record.hometown
+          ].join(" ").toLowerCase().includes(keyword);
+        }));
+
+        feedback.textContent = "Record deleted successfully.";
+        feedback.style.color = "#9bb99d";
+      });
+
+      // Logout
+      logoutButton.addEventListener("click", async function () {
+        logoutButton.disabled = true;
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+          showError("Logout failed: " + error.message);
+          logoutButton.disabled = false;
+          return;
+        }
+
+        window.location.replace("login.html");
+      });
+
+    });
+  </script>
+
 </body>
 </html>
