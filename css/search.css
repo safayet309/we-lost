@@ -1,137 +1,151 @@
-/* Search & Filter Section */
-.search-section {
-  padding: 2.5rem 0 1.5rem;
+/* Search & Filter Bar — Matched to Reference Design */
+.search {
+  position: relative;
+  z-index: 10;
+  margin-top: -1.75rem;
+  margin-bottom: 2.5rem;
 }
 
-.search-container {
-  background-color: var(--color-surface, #252832);
-  border: 1px solid rgba(217, 197, 161, 0.15);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+/* ছবির মতো ক্লিন লুক রাখতে আলাদা শিরোনাম ও লেবেল ভিজ্যুয়ালি হাইড রাখা হলো (স্ক্রিন রিডারের জন্য থাকবে) */
+.search__title,
+.search__field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.search-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 1rem;
-  align-items: end;
-}
-
-.filter-group {
+.search__form {
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  align-items: center;
+  background-color: rgba(37, 40, 50, 0.95);
+  border: 1px solid rgba(217, 197, 161, 0.25);
+  border-radius: 14px;
+  padding: 0.5rem 0.65rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
 }
 
-.filter-group label {
-  font-size: 0.85rem;
-  color: var(--color-gold, #D9C5A1);
-  letter-spacing: 0.03em;
+.search__field {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
 }
 
-.search-input,
-.filter-select {
+.search__field--name {
+  flex: 1.5;
+}
+
+/* ফিল্ডগুলোর মাঝখানের চিকন দাগ (Vertical Divider) */
+.search__field + .search__field {
+  border-left: 1px solid rgba(217, 197, 161, 0.18);
+}
+
+.search__field input,
+.search__field select {
   width: 100%;
-  padding: 0.75rem 1rem;
-  background-color: var(--color-bg, #17191F);
-  border: 1px solid rgba(217, 197, 161, 0.22);
-  border-radius: 8px;
+  background: transparent;
+  border: none;
   color: var(--color-text, #F4EDE2);
   font-family: inherit;
-  font-size: 0.95rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.92rem;
+  padding: 0.6rem 0.25rem;
+  outline: none;
 }
 
-.search-input::placeholder {
+.search__field input::placeholder {
   color: var(--color-muted, #96969C);
 }
 
-.search-input:focus,
-.filter-select:focus {
-  outline: none;
-  border-color: var(--color-gold, #D9C5A1);
-  box-shadow: 0 0 0 3px rgba(217, 197, 161, 0.12);
+.search__field select {
+  cursor: pointer;
+  color: var(--color-text, #F4EDE2);
 }
 
-.search-actions {
+.search__field select option {
+  background-color: var(--color-bg, #17191F);
+  color: var(--color-text, #F4EDE2);
+}
+
+.search__actions {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(217, 197, 161, 0.1);
+  gap: 0.5rem;
+  margin-left: 0.5rem;
 }
 
-.search-buttons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.btn-search {
+/* ছবির মতো সোনালি পিল (Pill) Search বাটন */
+.search__actions .btn-gold {
   background-color: var(--color-gold, #D9C5A1);
   color: var(--color-bg, #17191F);
   border: none;
-  padding: 0.65rem 1.4rem;
-  border-radius: 8px;
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.btn-search:hover {
+.search__actions .btn-gold:hover {
   opacity: 0.92;
   transform: translateY(-1px);
 }
 
-.btn-clear {
-  background-color: transparent;
+/* Clear বাটন */
+.search__actions .btn-outline {
+  background: transparent;
   color: var(--color-muted, #96969C);
-  border: 1px solid rgba(150, 150, 156, 0.35);
-  padding: 0.65rem 1.2rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  border: 1px solid rgba(150, 150, 156, 0.3);
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
 }
 
-.btn-clear:hover {
+.search__actions .btn-outline:hover {
   color: var(--color-text, #F4EDE2);
   border-color: var(--color-gold, #D9C5A1);
 }
 
-.search-status {
-  font-size: 0.9rem;
-  color: var(--color-muted, #96969C);
-}
-
-.no-results-message {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 3.5rem 1.5rem;
-  background-color: var(--color-surface, #252832);
-  border: 1px dashed rgba(217, 197, 161, 0.25);
-  border-radius: 12px;
-  color: var(--color-muted, #96969C);
-}
-
-.no-results-message h3 {
-  color: var(--color-text, #F4EDE2);
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-}
-
+/* মোবাইল ও ট্যাবলেট রেসপন্সিভ */
 @media (max-width: 900px) {
-  .search-grid {
-    grid-template-columns: 1fr 1fr;
+  .search {
+    margin-top: 1rem;
   }
-}
 
-@media (max-width: 560px) {
-  .search-grid {
-    grid-template-columns: 1fr;
+  .search__form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .search__field {
+    padding: 0.25rem 0;
+  }
+
+  .search__field + .search__field {
+    border-left: none;
+    border-top: 1px solid rgba(217, 197, 161, 0.15);
+    padding-top: 0.6rem;
+  }
+
+  .search__actions {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .search__actions .btn-gold {
+    flex: 1;
   }
 }
