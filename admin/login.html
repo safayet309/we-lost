@@ -1,25 +1,156 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191F">
-  <title>Admin Preview | We Lost</title>
+
+  <title>Admin Login | We Lost</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
 </head>
+
 <body class="login-page">
+
   <main class="login-card">
-    <a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>We Lost</span></a>
+
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">✦</span>
+      <span>We Lost</span>
+    </a>
+
     <p class="eyebrow">MEMORIAL ARCHIVE</p>
-    <h1>Admin preview</h1>
-    <p class="muted">Manage memorial information in one simple place.</p>
-    <div class="notice"><strong>Preview mode</strong><br>Secure admin login will be connected with Supabase in Phase 10. This page does not authenticate users.</div>
-    <a class="button button-primary button-full" href="dashboard.html">Continue to admin preview <span aria-hidden="true">→</span></a>
-    <a class="back-link" href="../index.html">← Back to website</a>
+
+    <h1>Admin Login</h1>
+
+    <p class="muted">
+      Sign in to manage memorial records.
+    </p>
+
+    <form id="admin-login-form">
+
+      <div class="field" style="text-align:left; margin-bottom:15px;">
+        <label for="admin-email">Email Address</label>
+        <input
+          id="admin-email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="field" style="text-align:left;">
+        <label for="admin-password">Password</label>
+        <input
+          id="admin-password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button
+        class="button button-primary button-full"
+        id="login-button"
+        type="submit"
+      >
+        Sign in
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p
+        id="login-feedback"
+        class="form-feedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+    <a class="back-link" href="../index.html">
+      ← Back to website
+    </a>
+
   </main>
-  <script src="admin.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("admin-login-form");
+      const button = document.getElementById("login-button");
+      const feedback = document.getElementById("login-feedback");
+
+      const supabaseClient = window.WeLostSupabase;
+
+      if (!supabaseClient) {
+        feedback.textContent =
+          "Supabase connection failed. Please check your connection.";
+        return;
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = document
+          .getElementById("admin-email")
+          .value.trim();
+
+        const password = document
+          .getElementById("admin-password")
+          .value;
+
+        button.disabled = true;
+        button.textContent = "Signing in...";
+        feedback.textContent = "";
+
+        try {
+          const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+              email: email,
+              password: password
+            });
+
+          if (error) {
+            throw error;
+          }
+
+          const user = data.user;
+
+          if (!user || user.app_metadata?.role !== "admin") {
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+              "You do not have administrator permission."
+            );
+          }
+
+          feedback.textContent = "Login successful. Redirecting...";
+
+          window.location.replace("dashboard.html");
+
+        } catch (error) {
+          feedback.textContent =
+            error.message || "Login failed. Please try again.";
+
+          button.disabled = false;
+          button.innerHTML =
+            'Sign in <span aria-hidden="true">→</span>';
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
