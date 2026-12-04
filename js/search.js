@@ -1,5 +1,3 @@
-// js/search.js
-
 const MemorialSearch = (() => {
   let allSortedRecords = [];
   let onResultsUpdate = null;
@@ -15,19 +13,30 @@ const MemorialSearch = (() => {
     });
   }
 
-  function updateStatusText(filteredCount, totalCount, isFiltered) {
-    const statusEl = document.getElementById("search-status");
-    if (!statusEl) return;
+  function updateUIState(filteredCount, totalCount, isFiltered) {
+    const countEl = document.getElementById("gallery-count");
+    const emptyEl = document.getElementById("gallery-empty");
+    const gridEl = document.getElementById("gallery-grid");
 
-    if (!isFiltered) {
-      statusEl.textContent = `Showing all ${totalCount} verified records in chronological order`;
-    } else {
-      statusEl.textContent = `Showing ${filteredCount} of ${totalCount} records`;
+    if (countEl) {
+      countEl.textContent = isFiltered
+        ? `Showing ${filteredCount} of ${totalCount} remembered lives`
+        : `Showing all ${totalCount} remembered lives`;
+    }
+
+    if (emptyEl && gridEl) {
+      if (filteredCount === 0) {
+        emptyEl.hidden = false;
+        gridEl.hidden = true;
+      } else {
+        emptyEl.hidden = true;
+        gridEl.hidden = false;
+      }
     }
   }
 
   function executeSearch() {
-    const queryInput = document.getElementById("search-name-input");
+    const queryInput = document.getElementById("search-name");
     const districtSelect = document.getElementById("filter-district");
     const yearSelect = document.getElementById("filter-year");
     const categorySelect = document.getElementById("filter-category");
@@ -51,25 +60,11 @@ const MemorialSearch = (() => {
       criteria
     );
 
-    updateStatusText(filteredRecords.length, allSortedRecords.length, isFiltered);
+    updateUIState(filteredRecords.length, allSortedRecords.length, isFiltered);
 
     if (typeof onResultsUpdate === "function") {
-      onResultsUpdate(filteredRecords, isFiltered);
+      onResultsUpdate(filteredRecords);
     }
-  }
-
-  function clearFilters() {
-    const queryInput = document.getElementById("search-name-input");
-    const districtSelect = document.getElementById("filter-district");
-    const yearSelect = document.getElementById("filter-year");
-    const categorySelect = document.getElementById("filter-category");
-
-    if (queryInput) queryInput.value = "";
-    if (districtSelect) districtSelect.value = "";
-    if (yearSelect) yearSelect.value = "";
-    if (categorySelect) categorySelect.value = "";
-
-    executeSearch();
   }
 
   function init(sortedRecords, renderCallback) {
@@ -93,42 +88,33 @@ const MemorialSearch = (() => {
       "All Categories"
     );
 
-    const form = document.getElementById("memorial-search-form");
-    const queryInput = document.getElementById("search-name-input");
+    const form = document.getElementById("search-form");
+    const queryInput = document.getElementById("search-name");
     const districtSelect = document.getElementById("filter-district");
     const yearSelect = document.getElementById("filter-year");
     const categorySelect = document.getElementById("filter-category");
-    const clearBtn = document.getElementById("clear-filters-btn");
 
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         executeSearch();
       });
+
+      form.addEventListener("reset", () => {
+        setTimeout(executeSearch, 0);
+      });
     }
 
-    if (queryInput) {
-      queryInput.addEventListener("input", executeSearch);
-    }
-    if (districtSelect) {
-      districtSelect.addEventListener("change", executeSearch);
-    }
-    if (yearSelect) {
-      yearSelect.addEventListener("change", executeSearch);
-    }
-    if (categorySelect) {
-      categorySelect.addEventListener("change", executeSearch);
-    }
-    if (clearBtn) {
-      clearBtn.addEventListener("click", clearFilters);
-    }
+    if (queryInput) queryInput.addEventListener("input", executeSearch);
+    if (districtSelect) districtSelect.addEventListener("change", executeSearch);
+    if (yearSelect) yearSelect.addEventListener("change", executeSearch);
+    if (categorySelect) categorySelect.addEventListener("change", executeSearch);
 
-    updateStatusText(allSortedRecords.length, allSortedRecords.length, false);
+    updateUIState(allSortedRecords.length, allSortedRecords.length, false);
   }
 
   return {
     init,
     executeSearch,
-    clearFilters,
   };
 })();
