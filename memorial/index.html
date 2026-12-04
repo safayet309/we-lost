@@ -1,14 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Memorial Profile — We Lost</title>
-  <meta name="description" content="In loving memory — We Lost Digital Memorial Archive of Bangladesh.">
+
+  <meta
+    name="description"
+    content="In loving memory — We Lost Digital Memorial Archive of Bangladesh."
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Original Styles -->
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/reset.css">
   <link rel="stylesheet" href="../css/global.css">
@@ -18,90 +30,265 @@
   <link rel="stylesheet" href="../css/footer.css">
   <link rel="stylesheet" href="../css/responsive.css">
 
+  <!-- Supabase SDK -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    defer>
+  </script>
+
+  <!-- Supabase Client -->
+  <script src="../js/supabase-client.js" defer></script>
+
+  <!-- Original JavaScript Files -->
   <script src="../js/data.js" defer></script>
   <script src="../js/sorting.js" defer></script>
   <script src="../js/navigation.js" defer></script>
   <script src="../js/memorial-detail.js" defer></script>
+
 </head>
+
 <body>
 
   <header class="site-header">
+
     <nav class="container nav" aria-label="Main navigation">
-      <a class="nav__logo" href="../index.html" aria-label="We Lost home">
-        <img src="../assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory">
+
+      <a
+        class="nav__logo"
+        href="../index.html"
+        aria-label="We Lost home"
+      >
+        <img
+          src="../assets/logo/logo.svg"
+          alt="We Lost — Every Life Leaves a Memory"
+        >
       </a>
 
       <ul class="nav__links" id="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../about.html">About</a></li>
-        <li><a href="../index.html#search">Search</a></li>
-        <li><a href="../timeline.html">Timeline</a></li>
-        <li><a href="../contact.html">Contact</a></li>
-        <li class="nav__mobile-only"><a href="../index.html#in-memory">In Memory</a></li>
+
+        <li>
+          <a href="../index.html">Home</a>
+        </li>
+
+        <li>
+          <a href="../about.html">About</a>
+        </li>
+
+        <li>
+          <a href="../index.html#search">Search</a>
+        </li>
+
+        <li>
+          <a href="../timeline.html">Timeline</a>
+        </li>
+
+        <li>
+          <a href="../contact.html">Contact</a>
+        </li>
+
+        <li class="nav__mobile-only">
+          <a href="../index.html#in-memory">In Memory</a>
+        </li>
+
       </ul>
 
-      <a class="btn btn-outline nav__memory" href="../index.html#in-memory">In Memory</a>
+      <a
+        class="btn btn-outline nav__memory"
+        href="../index.html#in-memory"
+      >
+        In Memory
+      </a>
 
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
+
     </nav>
+
   </header>
 
   <main class="detail-page">
+
     <div class="container">
+
       <nav class="detail-back" aria-label="Breadcrumb">
-        <a href="../index.html#gallery" class="detail-back__link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+        <a
+          href="../index.html#gallery"
+          class="detail-back__link"
+        >
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
+
           Back to Memorial Gallery
+
         </a>
+
       </nav>
 
-      <div id="detail-status" class="detail-status" role="status">Loading memorial profile…</div>
+      <div
+        id="detail-status"
+        class="detail-status"
+        role="status"
+      >
+        Loading memorial profile…
+      </div>
 
-      <article id="memorial-profile" class="profile" hidden>
+      <article
+        id="memorial-profile"
+        class="profile"
+        hidden
+      >
+
         <div class="profile__grid">
+
           <aside class="profile__media">
+
             <div class="profile__photo-wrap">
-              <span id="profile-number" class="profile__badge"></span>
-              <img id="profile-photo" class="profile__photo" src="../assets/images/placeholders/portrait-placeholder.svg" alt="">
+
+              <span
+                id="profile-number"
+                class="profile__badge"
+              ></span>
+
+              <img
+                id="profile-photo"
+                class="profile__photo"
+                src="../assets/images/placeholders/portrait-placeholder.svg"
+                alt=""
+              >
+
             </div>
-            <p id="profile-image-credit" class="profile__credit" hidden></p>
+
+            <p
+              id="profile-image-credit"
+              class="profile__credit"
+              hidden
+            ></p>
+
           </aside>
 
           <div class="profile__content">
+
             <div class="profile__header">
-              <span id="profile-category" class="profile__category"></span>
-              <h1 id="profile-name" class="profile__name"></h1>
-              <p id="profile-subtitle" class="profile__subtitle"></p>
+
+              <span
+                id="profile-category"
+                class="profile__category"
+              ></span>
+
+              <h1
+                id="profile-name"
+                class="profile__name"
+              ></h1>
+
+              <p
+                id="profile-subtitle"
+                class="profile__subtitle"
+              ></p>
+
             </div>
 
-            <dl class="profile__facts" id="profile-facts"></dl>
+            <dl
+              class="profile__facts"
+              id="profile-facts"
+            ></dl>
 
-            <section class="profile__story" aria-labelledby="story-heading">
-              <h2 id="story-heading" class="profile__section-title">Incident & Memory</h2>
-              <p id="profile-description" class="profile__description"></p>
+            <section
+              class="profile__story"
+              aria-labelledby="story-heading"
+            >
+
+              <h2
+                id="story-heading"
+                class="profile__section-title"
+              >
+                Incident & Memory
+              </h2>
+
+              <p
+                id="profile-description"
+                class="profile__description"
+              ></p>
+
             </section>
 
-            <section id="profile-source-box" class="profile__source" aria-labelledby="source-heading" hidden>
-              <h2 id="source-heading" class="profile__section-title">Verified News Source</h2>
-              <p id="profile-source-title" class="profile__source-title"></p>
-              <p id="profile-source-date" class="profile__source-date"></p>
-              <a id="profile-source-link" class="btn btn-outline profile__source-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <section
+              id="profile-source-box"
+              class="profile__source"
+              aria-labelledby="source-heading"
+              hidden
+            >
+
+              <h2
+                id="source-heading"
+                class="profile__section-title"
+              >
+                Verified News Source
+              </h2>
+
+              <p
+                id="profile-source-title"
+                class="profile__source-title"
+              ></p>
+
+              <p
+                id="profile-source-date"
+                class="profile__source-date"
+              ></p>
+
+              <a
+                id="profile-source-link"
+                class="btn btn-outline profile__source-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Read Original Report
               </a>
+
             </section>
 
             <div class="profile__correction">
-              <p>See an error or want to request an update? <a href="../contact.html#correction">Submit a correction or removal request</a>.</p>
+
+              <p>
+                See an error or want to request an update?
+                <a href="../contact.html#correction">
+                  Submit a correction or removal request
+                </a>.
+              </p>
+
             </div>
+
           </div>
+
         </div>
+
       </article>
+
     </div>
+
   </main>
 
 </body>
