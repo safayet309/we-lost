@@ -1,10 +1,17 @@
-
 /* cards.js — We Lost Memorial Cards */
 (function () {
   'use strict';
 
   var grid, emptyEl, countEl, messageEl;
   var totalRecords = 0;
+
+  // Black mourning ribbon icon
+  var RIBBON_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path fill-rule="evenodd" d="M12 2.5C8.2 2.5 6.2 5.8 7.8 9c.9 1.8 2.6 3.6 4.2 5 1.6-1.4 3.3-3.2 4.2-5 1.6-3.2-.4-6.5-4.2-6.5zm0 2.7c-1.8 0-2.5 1.7-1.8 3.1.5 1 1.2 1.9 1.8 2.6.6-.7 1.3-1.6 1.8-2.6.7-1.4 0-3.1-1.8-3.1z"/>' +
+    '<path d="M10.9 13l2.2 1.6-3.7 7.2-1.1-2.2-2.4.8z"/>' +
+    '<path d="M13.1 13l-2.2 1.6 3.7 7.2 1.1-2.2 2.4.8z"/>' +
+    '</svg>';
 
   function find() {
     grid = document.getElementById('gallery-grid');
@@ -60,6 +67,13 @@
     });
 
     photoWrap.appendChild(img);
+
+    // Black mourning ribbon badge
+    var ribbon = el('span', 'memorial-card__ribbon');
+    ribbon.setAttribute('aria-hidden', 'true');
+    ribbon.innerHTML = RIBBON_SVG;
+    photoWrap.appendChild(ribbon);
+
     link.appendChild(photoWrap);
 
     // Cause of death — below photograph
