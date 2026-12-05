@@ -1,4 +1,9 @@
 (function () {
+  // Footer year on every page
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav__toggle');
   if (!header || !toggle) return;
