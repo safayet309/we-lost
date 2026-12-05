@@ -1,250 +1,224 @@
-
 /* =========================================
-   WE LOST — BOTTOM LANDSCAPE & FOOTER
+   WE LOST — QUOTE + LANDSCAPE + FOOTER
    ========================================= */
 
-/* Bottom Landscape Banner */
-
-.memorial-banner {
+/* Quote over the bottom landscape */
+.quote {
   position: relative;
-  width: 100%;
-  height: clamp(190px, 26vw, 360px);
-  overflow: hidden;
-  background: var(--color-charcoal);
-  isolation: isolate;
+  min-height: clamp(360px, 31vw, 460px);
+  padding: var(--space-5) 0 0;
+  text-align: center;
+
+  background-color: var(--color-charcoal);
+  background-image:
+    linear-gradient(180deg, var(--color-charcoal) 0%, transparent 35%),
+    url("../assets/images/bottom-landscape.webp");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, center bottom;
+  scroll-margin-top: 80px;
 }
 
-.memorial-banner__image {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  display: block;
-  object-fit: cover;
-  object-position: center 55%;
-
-  z-index: -2;
-}
-
-.memorial-banner__overlay {
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(15, 16, 19, 0.72) 0%,
-      rgba(15, 16, 19, 0.25) 55%,
-      rgba(15, 16, 19, 0.10) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(23, 25, 31, 0.85) 0%,
-      transparent 55%
-    );
-
-  z-index: -1;
-}
-
-.memorial-banner__content {
-  position: relative;
-
-  width: 100%;
-  max-width: var(--container-width);
-  height: 100%;
-
-  margin: 0 auto;
-  padding: 0 var(--space-3);
-
+.quote__ornament {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: flex-start;
-}
-
-.memorial-banner__eyebrow {
-  margin-bottom: var(--space-2);
-
-  font-family: var(--font-sans);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.35em;
-
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
   color: var(--color-gold);
 }
 
-.memorial-banner__content h2 {
-  max-width: 600px;
-
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.5vw, 2.7rem);
-  font-weight: 700;
-  line-height: 1.3;
-
-  color: var(--color-ivory);
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.65);
+.quote__lotus {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
 }
 
-/* =========================================
-   Footer
-   ========================================= */
+.quote__line {
+  width: min(220px, 22vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold));
+}
+.quote__line--right {
+  background: linear-gradient(270deg, transparent, var(--color-gold));
+}
 
+.quote__text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quote__text p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+  line-height: 1.45;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.quote__mark {
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+/* Footer */
 .site-footer {
   display: block;
   width: 100%;
-
-  padding-top: var(--space-5);
-
   background: var(--color-charcoal);
+  background: color-mix(in srgb, var(--color-charcoal) 65%, #000);
   border-top: 1px solid var(--color-border);
 }
 
 .footer__inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-
-  gap: var(--space-5);
-  padding-bottom: var(--space-5);
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
 }
 
-.footer__brand {
-  max-width: 320px;
-}
-
+.footer__brand { display: block; flex: 0 0 auto; }
 .footer__brand img {
   display: block;
-  width: 190px;
-  max-width: 100%;
-  height: auto;
+  height: 56px;
+  width: auto;
 }
 
-.footer__tagline {
-  margin-top: var(--space-2);
-
-  color: var(--color-gray);
-  font-size: var(--fs-sm);
+/* Links with vertical dividers */
+.footer__nav {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-left: 1px solid var(--color-border-strong);
+  border-right: 1px solid var(--color-border-strong);
 }
 
 .footer__nav ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-
-  gap: 0.8rem 1.5rem;
-
+  justify-content: center;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.footer__nav li + li {
+  border-left: 1px solid var(--color-border-strong);
+}
+
 .footer__nav a {
-  display: inline-block;
-
-  color: var(--color-gray);
-  font-size: var(--fs-sm);
+  display: block;
+  padding: 0 var(--space-3);
+  color: var(--color-ivory);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
   text-decoration: none;
-
   transition: color var(--transition);
 }
 
 .footer__nav a:hover,
-.footer__nav a:focus-visible {
+.footer__nav a:focus-visible,
+.footer__legal a:hover,
+.footer__legal a:focus-visible {
   color: var(--color-gold);
 }
 
-.footer__copy {
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
-
-  border-top: 1px solid var(--color-border);
-
-  text-align: center;
-  color: var(--color-gray);
-  font-size: var(--fs-xs);
+/* Social icons */
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
 }
 
-/* =========================================
-   Responsive Design
-   ========================================= */
+.footer__follow {
+  margin-right: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-ivory);
+}
 
-@media (max-width: 768px) {
+.footer__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-ivory);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  transition: color var(--transition), border-color var(--transition);
+}
+.footer__icon svg { width: 18px; height: 18px; }
+.footer__icon:hover,
+.footer__icon:focus-visible {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
 
-  .memorial-banner {
-    height: 230px;
-  }
+/* Bottom copyright bar */
+.footer__bottom {
+  padding: var(--space-3) 0;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
 
-  .memorial-banner__image {
-    object-position: center center;
-  }
+.footer__copy,
+.footer__legal {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  color: var(--color-ivory);
+}
+.footer__legal { margin-top: var(--space-1); }
+.footer__legal a {
+  color: var(--color-gray);
+  text-decoration: none;
+  transition: color var(--transition);
+}
 
-  .memorial-banner__overlay {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(15, 16, 19, 0.65),
-        rgba(15, 16, 19, 0.15)
-      ),
-      linear-gradient(
-        0deg,
-        rgba(23, 25, 31, 0.8),
-        transparent 70%
-      );
-  }
+.footer__sep { margin: 0 var(--space-2); color: var(--color-gold); }
+.footer__heart { color: #E25555; }
 
-  .memorial-banner__content h2 {
-    max-width: 90%;
-  }
-
+/* Responsive */
+@media (max-width: 900px) {
   .footer__inner {
     flex-direction: column;
-    align-items: center;
     text-align: center;
-    gap: var(--space-4);
   }
 
-  .footer__brand img {
-    margin: 0 auto;
-  }
-
-  .footer__nav ul {
-    justify-content: center;
+  .footer__nav {
+    border-left: 0;
+    border-right: 0;
+    padding: 0;
   }
 }
 
-@media (max-width: 480px) {
-
-  .memorial-banner {
-    height: 180px;
+@media (max-width: 600px) {
+  .quote {
+    min-height: 380px;
+    background-position: center, 75% bottom;
   }
 
-  .memorial-banner__content {
-    padding: 0 var(--space-3);
-  }
+  .quote__text { gap: var(--space-2); }
 
-  .memorial-banner__eyebrow {
-    font-size: 0.7rem;
-  }
-
-  .memorial-banner__content h2 {
-    font-size: 1.45rem;
-  }
-
-  .footer__nav ul {
-    gap: 0.7rem 1rem;
-  }
-
-  .footer__nav a {
-    font-size: var(--fs-xs);
-  }
+  .footer__follow { display: none; }
+  .footer__nav a { padding: 0 var(--space-2); }
 }
 
 /* Accessibility */
-
 @media (prefers-reduced-motion: reduce) {
-  .footer__nav a {
-    transition: none;
-  }
+  .footer__nav a,
+  .footer__icon,
+  .footer__legal a { transition: none; }
 }
