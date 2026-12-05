@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="requests.css">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="../js/supabase-client.js" defer></script>
@@ -77,6 +77,11 @@
         <strong id="stat-unpublished">—</strong>
       </article>
 
+      <article class="stat-card">
+        <span class="stat-label">New requests</span>
+        <strong id="stat-requests">—</strong>
+      </article>
+
     </section>
 
     <section class="panel">
@@ -122,6 +127,33 @@
 
     </section>
 
+    <section class="panel" id="requests-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Contact, correction and removal requests</h2>
+          <p class="muted">
+            Messages sent from the website's Contact page.
+          </p>
+        </div>
+
+        <select class="search-input" id="request-filter" aria-label="Filter requests">
+          <option value="all">All requests</option>
+          <option value="new">New</option>
+          <option value="in_review">In review</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+
+      <p id="requests-feedback" class="form-feedback"
+         role="status" aria-live="polite"></p>
+
+      <div id="requests-list" class="requests-list">
+        <p class="table-message">Checking administrator access...</p>
+      </div>
+
+    </section>
+
     <p class="footer-note">
       We Lost · Every Life Leaves a Memory
     </p>
@@ -140,6 +172,24 @@
       const logoutButton = document.getElementById("logout-button");
 
       let records = [];
+
+      const requestsList = document.getElementById("requests-list");
+      const requestsFeedback = document.getElementById("requests-feedback");
+      const requestFilter = document.getElementById("request-filter");
+
+      let requests = [];
+
+      const TYPE_LABELS = {
+        general: "Message",
+        correction: "Correction",
+        removal: "Removal"
+      };
+
+      const STATUS_LABELS = {
+        new: "New",
+        in_review: "In review",
+        resolved: "Resolved"
+      };
 
       function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, function (char) {
@@ -259,6 +309,134 @@
         renderRecords(records);
       }
 
+      function showRequestsMessage(message, isError) {
+        requestsFeedback.textContent = message;
+        requestsFeedback.style.color = isError ? "#d98d83" : "#9bb99d";
+      }
+
+      function formatDateTime(value) {
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function updateRequestStat() {
+        document.getElementById("stat-requests").textContent =
+          requests.filter(function (item) {
+            return item.status === "new";
+          }).length;
+      }
+
+      function renderRequests() {
+        const filter = requestFilter.value;
+
+        const list = filter === "all"
+          ? requests
+          : requests.filter(function (item) {
+              return item.status === filter;
+            });
+
+        if (!list.length) {
+          requestsList.innerHTML =
+            '<p class="table-message">No requests found.</p>';
+          return;
+        }
+
+        requestsList.innerHTML = list.map(function (item) {
+          const typeLabel =
+            TYPE_LABELS[item.request_type] || item.request_type;
+
+          const subject = encodeURIComponent(
+            "Re: We Lost — " + typeLabel + " request"
+          );
+
+          const statusOptions = Object.keys(STATUS_LABELS)
+            .map(function (key) {
+              return `<option value="${key}"${
+                item.status === key ? " selected" : ""
+              }>${STATUS_LABELS[key]}</option>`;
+            })
+            .join("");
+
+          const memorialLine = item.memorial_reference
+            ? `<p class="request-memorial">
+                 <span class="muted">Memorial:</span>
+                 ${escapeHTML(item.memorial_reference)}
+               </p>`
+            : "";
+
+          return `
+            <article class="request-card">
+
+              <header class="request-head">
+                <span class="request-type request-type-${escapeHTML(item.request_type)}">
+                  ${escapeHTML(typeLabel)}
+                </span>
+                <span class="request-date">
+                  ${escapeHTML(formatDateTime(item.created_at))}
+                </span>
+              </header>
+
+              <p class="request-from">
+                <strong>${escapeHTML(item.name)}</strong> ·
+                <a href="mailto:${escapeHTML(item.email)}?subject=${subject}">
+                  ${escapeHTML(item.email)}
+                </a>
+              </p>
+
+              ${memorialLine}
+
+              <p class="request-message">${escapeHTML(item.message)}</p>
+
+              <div class="request-actions">
+                <label class="request-status-label">
+                  Status
+                  <select data-status-id="${escapeHTML(item.id)}">
+                    ${statusOptions}
+                  </select>
+                </label>
+
+                <button
+                  class="small-button"
+                  type="button"
+                  data-delete-request-id="${escapeHTML(item.id)}"
+                >
+                  Delete
+                </button>
+              </div>
+
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function loadRequests() {
+        requestsList.innerHTML =
+          '<p class="table-message">Loading requests...</p>';
+
+        const { data, error } = await supabaseClient
+          .from("contact_requests")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw error;
+        }
+
+        requests = data || [];
+
+        updateRequestStat();
+        renderRequests();
+      }
+
       // Supabase client check
       if (!supabaseClient) {
         showError("Supabase connection is unavailable.");
@@ -291,6 +469,93 @@
           "Could not load records: " + error.message
         );
       }
+
+      // Load contact / correction / removal requests
+      try {
+        await loadRequests();
+      } catch (error) {
+        requestsList.innerHTML =
+          '<p class="table-message">Requests could not be loaded.</p>';
+        showRequestsMessage(
+          "Could not load requests: " + error.message,
+          true
+        );
+      }
+
+      requestFilter.addEventListener("change", renderRequests);
+
+      // Change the status of a request
+      requestsList.addEventListener("change", async function (event) {
+        const select = event.target.closest("[data-status-id]");
+
+        if (!select) return;
+
+        const requestId = select.dataset.statusId;
+        const status = select.value;
+
+        select.disabled = true;
+
+        const { error } = await supabaseClient
+          .from("contact_requests")
+          .update({ status: status })
+          .eq("id", requestId);
+
+        select.disabled = false;
+
+        if (error) {
+          showRequestsMessage("Could not update status: " + error.message, true);
+          renderRequests();
+          return;
+        }
+
+        requests = requests.map(function (item) {
+          return item.id === requestId
+            ? Object.assign({}, item, { status: status })
+            : item;
+        });
+
+        updateRequestStat();
+        renderRequests();
+        showRequestsMessage("Status updated.");
+      });
+
+      // Delete a request
+      requestsList.addEventListener("click", async function (event) {
+        const button = event.target.closest("[data-delete-request-id]");
+
+        if (!button) return;
+
+        const requestId = button.dataset.deleteRequestId;
+
+        const confirmed = window.confirm(
+          "Are you sure you want to delete this request? This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = "Deleting...";
+
+        const { error } = await supabaseClient
+          .from("contact_requests")
+          .delete()
+          .eq("id", requestId);
+
+        if (error) {
+          showRequestsMessage("Delete failed: " + error.message, true);
+          button.disabled = false;
+          button.textContent = "Delete";
+          return;
+        }
+
+        requests = requests.filter(function (item) {
+          return item.id !== requestId;
+        });
+
+        updateRequestStat();
+        renderRequests();
+        showRequestsMessage("Request deleted.");
+      });
 
       // Search records
       searchInput.addEventListener("input", function () {
