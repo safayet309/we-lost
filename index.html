@@ -238,51 +238,45 @@
       </div>
     </section>
 
-    <!-- Memorial Quote -->
+        <!-- Memorial Quote + Landscape -->
     <section class="quote" id="in-memory" aria-label="In memory">
-      <div class="container">
+      <div class="container quote__inner">
+
+        <div class="quote__ornament" aria-hidden="true">
+          <span class="quote__line"></span>
+          <svg class="quote__lotus" viewBox="15 4 70 80" fill="currentColor" focusable="false">
+            <g fill-opacity="0.55">
+              <path transform="rotate(-62 50 66)" d="M50 24 C41 38 41 54 50 66 C59 54 59 38 50 24Z"/>
+              <path transform="rotate(62 50 66)" d="M50 24 C41 38 41 54 50 66 C59 54 59 38 50 24Z"/>
+            </g>
+            <g fill-opacity="0.8">
+              <path transform="rotate(-32 50 66)" d="M50 20 C40 36 40 54 50 66 C60 54 60 36 50 20Z"/>
+              <path transform="rotate(32 50 66)" d="M50 20 C40 36 40 54 50 66 C60 54 60 36 50 20Z"/>
+            </g>
+            <path d="M50 8 C40 26 40 50 50 66 C60 50 60 26 50 8Z"/>
+          </svg>
+          <span class="quote__line quote__line--right"></span>
+        </div>
+
         <blockquote class="quote__text">
-          <p>
-            They may be gone, but their memories live forever in our hearts.
-          </p>
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <p>They may be gone, but their memories live forever in our hearts.</p>
+          <span class="quote__mark" aria-hidden="true">”</span>
         </blockquote>
+
       </div>
     </section>
 
   </main>
-
-  <!-- Bottom Landscape Banner -->
-  <section class="memorial-banner" aria-label="We Lost memorial landscape">
-    <img
-      class="memorial-banner__image"
-      src="assets/images/bottom-landscape.webp"
-      alt="A peaceful sunset behind the National Martyrs' Memorial of Bangladesh"
-      loading="lazy"
-    >
-    <div class="memorial-banner__overlay"></div>
-
-    <div class="memorial-banner__content">
-      <p class="memorial-banner__eyebrow">WE LOST</p>
-      <h2>Every Life Leaves a Memory.</h2>
-    </div>
-  </section>
 
   <!-- Footer -->
   <footer class="site-footer">
 
     <div class="container footer__inner">
 
-      <div class="footer__brand">
-        <img
-          src="assets/logo/logo.svg"
-          alt="We Lost — Every Life Leaves a Memory"
-          width="220"
-        >
-
-        <p class="footer__tagline">
-          Every Life Leaves a Memory.
-        </p>
-      </div>
+      <a class="footer__brand" href="index.html" aria-label="We Lost home">
+        <img src="assets/logo/logo.svg" alt="We Lost — Every Life Leaves a Memory" width="200" height="61">
+      </a>
 
       <nav class="footer__nav" aria-label="Footer navigation">
         <ul>
@@ -290,20 +284,55 @@
           <li><a href="index.html#search">Search</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li>
-            <a href="contact.html#correction">
-              Correction or Removal Request
-            </a>
-          </li>
         </ul>
       </nav>
 
+      <div class="footer__social">
+        <span class="footer__follow">Follow Us:</span>
+
+        <a class="footer__icon" href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V13h2.7v8z"/>
+          </svg>
+        </a>
+
+        <a class="footer__icon" href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path fill-rule="evenodd" d="M6.5 6h11A3.5 3.5 0 0121 9.5v5a3.5 3.5 0 01-3.5 3.5h-11A3.5 3.5 0 013 14.5v-5A3.5 3.5 0 016.5 6zM10 9.2v5.6l5-2.8z"/>
+          </svg>
+        </a>
+
+        <a class="footer__icon" href="#" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 5l12 14M18 5L6 19"/>
+          </svg>
+        </a>
+
+        <a class="footer__icon" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <rect x="4" y="4" width="16" height="16" rx="5"/>
+            <circle cx="12" cy="12" r="3.6"/>
+            <circle cx="16.8" cy="7.2" r="0.6" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+
     </div>
 
-    <p class="footer__copy container">
-      © <span data-year>2026</span> We Lost. All rights reserved.
-    </p>
+    <div class="footer__bottom">
+      <div class="container">
+        <p class="footer__copy">
+          © <span data-year>2026</span> We Lost. A Digital Memorial of Lives Lost in Bangladesh.
+          <span class="footer__sep">|</span>
+          Built with <span class="footer__heart" aria-label="love">❤</span> for a more compassionate world.
+        </p>
+        <p class="footer__legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="footer__sep">|</span>
+          <a href="contact.html#correction">Correction or Removal Request</a>
+        </p>
+      </div>
+    </div>
 
   </footer>
 
