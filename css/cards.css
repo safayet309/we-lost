@@ -1,4 +1,3 @@
-
 /* cards.css — We Lost Square Memorial Cards */
 
 /* Gallery */
@@ -41,14 +40,14 @@
   display: none;
 }
 
-/* Gallery Grid */
+/* Gallery Grid — full width, same edges as the search bar */
 .gallery__grid {
   list-style: none;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 260px));
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
@@ -109,6 +108,32 @@
   object-position: center center;
 }
 
+/* Black mourning ribbon badge (top-left of photo) */
+.memorial-card__ribbon {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.memorial-card__ribbon svg {
+  width: 24px;
+  height: 24px;
+  fill: #000;
+}
+
 /* Cause of Death — Text Only */
 .memorial-card__cause {
   margin: var(--space-3) var(--space-3) 0;
@@ -156,14 +181,25 @@
 /* Responsive Layout */
 @media (max-width: 850px) {
   .gallery__grid {
-    grid-template-columns: repeat(2, minmax(0, 260px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
   .gallery__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+
+  .memorial-card__ribbon {
+    top: 6px;
+    left: 6px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .memorial-card__ribbon svg {
+    width: 19px;
+    height: 19px;
   }
 
   .memorial-card__body {
