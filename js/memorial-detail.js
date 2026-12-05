@@ -5,6 +5,69 @@ document.addEventListener("DOMContentLoaded", function () {
   var slugParam = params.get("slug");
   var idParam = params.get("id");
 
+  // ---------- SEO helpers ----------
+  function setMeta(attrName, key, content) {
+    var el = document.head.querySelector("meta[" + attrName + '="' + key + '"]');
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute(attrName, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
+
+  function setCanonical(href) {
+    var link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      document.head.appendChild(link);
+    }
+    link.setAttribute("href", href);
+  }
+
+  function shorten(text, max) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (clean.length <= max) return clean;
+    return clean.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+  }
+
+  function updateSeo(record) {
+    var name = record.full_name || "Memorial";
+    var title = name + " — We Lost";
+
+    var details = [];
+    if (record.death_date) details.push(formatDate(record.death_date));
+    var place = record.death_location || record.district || "";
+    if (place) details.push(place);
+
+    var text = "In loving memory of " + name +
+      (details.length ? " — " + details.join(", ") : "") + ". " +
+      (record.incident_description || "");
+    var description = shorten(text, 155);
+
+    var pageUrl = window.location.origin + window.location.pathname +
+      (record.slug ? "?slug=" + encodeURIComponent(record.slug) : "");
+
+    var shareImage = new URL(
+      "../assets/images/og-image.jpg",
+      window.location.href
+    ).href;
+
+    document.title = title;
+    setMeta("name", "description", description);
+    setMeta("name", "robots", "index, follow");
+    setCanonical(pageUrl);
+
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:url", pageUrl);
+    setMeta("property", "og:image", shareImage);
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", shareImage);
+  }
+
   function showError(message) {
     if (statusEl) {
       statusEl.textContent = message;
@@ -13,6 +76,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (profileEl) {
       profileEl.hidden = true;
     }
+    // Do not let search engines index an empty page
+    setMeta("name", "robots", "noindex");
   }
 
   function formatDate(isoDate) {
@@ -56,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderProfile(record) {
-    document.title = record.full_name + " — We Lost";
+    updateSeo(record);
 
     var badgeEl = document.getElementById("profile-number");
     if (badgeEl) {
