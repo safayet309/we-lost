@@ -1,12 +1,22 @@
+
 :root {
-  /* Colors */
-  --color-charcoal: #17191F;
-  --color-graphite: #252832;
-  --color-gold: #D9C5A1;
-  --color-ivory: #F4EDE2;
-  --color-gray: #96969C;
-  --color-border: rgba(217, 197, 161, 0.25);
-  --color-border-strong: rgba(217, 197, 161, 0.55);
+  /* Main Colors */
+  --color-charcoal: #F7F5F0;
+  --color-graphite: #FFFDFC;
+  --color-gold: #C62828;
+  --color-ivory: #183653;
+  --color-gray: #687789;
+
+  /* Borders */
+  --color-border: rgba(24, 54, 83, 0.16);
+  --color-border-strong: rgba(24, 54, 83, 0.35);
+
+  /* Additional Theme Colors */
+  --color-background: #F7F5F0;
+  --color-card: #FFFDFC;
+  --color-navy: #183653;
+  --color-red: #C62828;
+  --color-white: #FFFFFF;
 
   /* Fonts */
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -36,8 +46,8 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 18px rgba(217, 197, 161, 0.12);
+  --shadow-card: 0 6px 20px rgba(24, 54, 83, 0.10);
+  --shadow-card-hover: 0 12px 30px rgba(24, 54, 83, 0.16);
 
   /* Layout & motion */
   --container-width: 1200px;
