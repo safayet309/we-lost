@@ -1,21 +1,40 @@
+
 .hero {
   position: relative;
   min-height: 560px;
   display: flex;
   align-items: center;
-  background-color: var(--color-charcoal);
+  background-color: var(--color-background);
   background-image:
-    linear-gradient(90deg, rgba(23, 25, 31, 0.95) 0%, rgba(23, 25, 31, 0.6) 45%, rgba(23, 25, 31, 0.05) 100%),
-    linear-gradient(180deg, transparent 75%, var(--color-charcoal) 100%),
+    linear-gradient(
+      90deg,
+      rgba(247, 245, 240, 0.96) 0%,
+      rgba(247, 245, 240, 0.82) 38%,
+      rgba(247, 245, 240, 0.30) 70%,
+      rgba(247, 245, 240, 0.05) 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 75%,
+      var(--color-background) 100%
+    ),
     url("../assets/images/hero-memorial-background.webp");
+
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
 }
 
-.hero__content { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.hero__content {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
 
-.hero__title { margin-bottom: var(--space-2); }
+.hero__title {
+  margin-bottom: var(--space-2);
+  color: var(--color-navy);
+}
+
 .hero__title::after {
   content: "";
   display: block;
@@ -23,22 +42,26 @@
   max-width: 60%;
   height: 2px;
   margin-top: var(--space-2);
-  background: linear-gradient(90deg, var(--color-gold), transparent);
+  background: linear-gradient(
+    90deg,
+    var(--color-red),
+    transparent
+  );
 }
 
 .hero__tagline {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-  color: var(--color-gold);
+  color: var(--color-red);
 }
 
 .hero__intro {
   max-width: 480px;
   margin: var(--space-4) 0;
   padding-left: var(--space-3);
-  border-left: 3px solid var(--color-gold);
-  color: var(--color-ivory);
+  border-left: 3px solid var(--color-red);
+  color: var(--color-navy);
 }
 
 /* Lives Remembered pill with people icon */
@@ -49,18 +72,24 @@
   padding: 0.6rem 1.6rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background: rgba(23, 25, 31, 0.6);
+  background: rgba(255, 253, 252, 0.88);
 }
+
 .hero__count::before {
   content: "";
   flex: 0 0 auto;
   width: 1.7rem;
   height: 1.7rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D9C5A1'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M2.5 19c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5z'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M16.5 13.6c3 .1 5 1.9 5 4.9h-4.2c0-1.9-.3-3.5-.8-4.9z'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C62828'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M2.5 19c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5z'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M16.5 13.6c3 .1 5 1.9 5 4.9h-4.2c0-1.9-.3-3.5-.8-4.9z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
+
 .hero__count strong {
   font-family: var(--font-serif);
   font-size: var(--fs-lg);
-  color: var(--color-ivory);
+  color: var(--color-navy);
 }
-.hero__count span { font-size: var(--fs-sm); color: var(--color-gold); }
+
+.hero__count span {
+  font-size: var(--fs-sm);
+  color: var(--color-gray);
+}
