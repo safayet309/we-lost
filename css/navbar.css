@@ -1,9 +1,12 @@
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(23, 25, 31, 0.92);
+  background: rgba(247, 245, 240, 0.96);
   border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav {
@@ -14,7 +17,10 @@
   min-height: 72px;
 }
 
-.nav__logo img { height: 52px; width: auto; }
+.nav__logo img {
+  height: 52px;
+  width: auto;
+}
 
 .nav__links {
   display: flex;
@@ -29,19 +35,27 @@
   padding: 0.5rem 1.1rem;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  color: var(--color-ivory);
+  color: var(--color-navy);
   text-decoration: none;
   font-size: var(--fs-sm);
   transition: var(--transition);
 }
+
 .nav__links a:hover,
 .nav__links a[aria-current="page"] {
-  border-color: var(--color-border-strong);
-  background: rgba(217, 197, 161, 0.1);
+  border-color: rgba(198, 40, 40, 0.25);
+  background: rgba(198, 40, 40, 0.07);
+  color: var(--color-red);
 }
 
-.nav__memory { padding: 0.45rem 1.1rem; font-size: var(--fs-sm); }
-.nav__mobile-only { display: none; }
+.nav__memory {
+  padding: 0.45rem 1.1rem;
+  font-size: var(--fs-sm);
+}
+
+.nav__mobile-only {
+  display: none;
+}
 
 /* Hamburger button (hidden on desktop) */
 .nav__toggle {
@@ -49,14 +63,15 @@
   flex-direction: column;
   gap: 5px;
   padding: 10px;
-  background: none;
+  background: transparent;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
+
 .nav__toggle span {
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--color-gold);
+  background: var(--color-navy);
 }
