@@ -37,8 +37,10 @@
       'Cause not recorded';
 
     var li = el('li', 'gallery__item');
+    // Card wrapper (a button cannot live inside a link)
+    var card = el('div', 'memorial-card');
 
-    var link = el('a', 'memorial-card');
+    var link = el('a', 'memorial-card__link');
     link.href = WeLostData.detailUrl(record.slug);
     link.setAttribute(
       'aria-label',
@@ -102,7 +104,14 @@
     body.appendChild(dateLine);
     link.appendChild(body);
 
-    li.appendChild(link);
+    card.appendChild(link);
+
+    // Remember button + count (bottom of the card)
+    if (window.WeLostRemember && record.id !== undefined && record.id !== null) {
+      card.appendChild(WeLostRemember.createBar(record.id));
+    }
+
+    li.appendChild(card);
     return li;
   }
 
