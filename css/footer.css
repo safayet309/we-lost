@@ -1,5 +1,7 @@
+
 /* =========================================
    WE LOST — QUOTE + LANDSCAPE + FOOTER
+   Navy Blue + Off-white + Red Theme
    ========================================= */
 
 /* Quote over the bottom landscape */
@@ -9,10 +11,17 @@
   padding: var(--space-5) 0 0;
   text-align: center;
 
-  background-color: var(--color-charcoal);
+  /* Original landscape image preserved */
+  background-color: #183653;
   background-image:
-    linear-gradient(180deg, var(--color-charcoal) 0%, transparent 35%),
+    linear-gradient(
+      180deg,
+      rgba(24, 54, 83, 0.92) 0%,
+      rgba(24, 54, 83, 0.48) 45%,
+      rgba(10, 25, 40, 0.72) 100%
+    ),
     url("../assets/images/bottom-landscape.webp");
+
   background-repeat: no-repeat;
   background-size: 100% 100%, cover;
   background-position: center, center bottom;
@@ -25,7 +34,7 @@
   justify-content: center;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
-  color: var(--color-gold);
+  color: #FFFFFF;
 }
 
 .quote__lotus {
@@ -37,10 +46,19 @@
 .quote__line {
   width: min(220px, 22vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold));
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8)
+  );
 }
+
 .quote__line--right {
-  background: linear-gradient(270deg, transparent, var(--color-gold));
+  background: linear-gradient(
+    270deg,
+    transparent,
+    rgba(255, 255, 255, 0.8)
+  );
 }
 
 .quote__text {
@@ -58,7 +76,7 @@
   font-style: italic;
   font-size: clamp(1.15rem, 2.6vw, 1.9rem);
   line-height: 1.45;
-  color: var(--color-ivory);
+  color: #FFFFFF;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
@@ -67,16 +85,15 @@
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   line-height: 1;
-  color: var(--color-gold);
+  color: #E25555;
 }
 
 /* Footer */
 .site-footer {
   display: block;
   width: 100%;
-  background: var(--color-charcoal);
-  background: color-mix(in srgb, var(--color-charcoal) 65%, #000);
-  border-top: 1px solid var(--color-border);
+  background: #183653;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .footer__inner {
@@ -88,7 +105,11 @@
   padding-bottom: var(--space-3);
 }
 
-.footer__brand { display: block; flex: 0 0 auto; }
+.footer__brand {
+  display: block;
+  flex: 0 0 auto;
+}
+
 .footer__brand img {
   display: block;
   height: 56px;
@@ -100,8 +121,8 @@
   display: flex;
   align-items: center;
   padding: var(--space-3) var(--space-5);
-  border-left: 1px solid var(--color-border-strong);
-  border-right: 1px solid var(--color-border-strong);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .footer__nav ul {
@@ -114,13 +135,13 @@
 }
 
 .footer__nav li + li {
-  border-left: 1px solid var(--color-border-strong);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .footer__nav a {
   display: block;
   padding: 0 var(--space-3);
-  color: var(--color-ivory);
+  color: #F7F5F0;
   font-size: var(--fs-xs);
   line-height: 1.2;
   text-decoration: none;
@@ -131,7 +152,7 @@
 .footer__nav a:focus-visible,
 .footer__legal a:hover,
 .footer__legal a:focus-visible {
-  color: var(--color-gold);
+  color: #FF7777;
 }
 
 /* Social icons */
@@ -145,7 +166,7 @@
 .footer__follow {
   margin-right: var(--space-2);
   font-size: var(--fs-xs);
-  color: var(--color-ivory);
+  color: #F7F5F0;
 }
 
 .footer__icon {
@@ -154,23 +175,28 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  color: var(--color-ivory);
-  border: 1px solid var(--color-border-strong);
+  color: #F7F5F0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
   transition: color var(--transition), border-color var(--transition);
 }
-.footer__icon svg { width: 18px; height: 18px; }
+
+.footer__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .footer__icon:hover,
 .footer__icon:focus-visible {
-  color: var(--color-gold);
-  border-color: var(--color-gold);
+  color: #FF7777;
+  border-color: #FF7777;
 }
 
 /* Bottom copyright bar */
 .footer__bottom {
   padding: var(--space-3) 0;
   text-align: center;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer__copy,
@@ -178,17 +204,27 @@
   margin: 0;
   font-size: var(--fs-xs);
   line-height: 1.8;
-  color: var(--color-ivory);
+  color: #F7F5F0;
 }
-.footer__legal { margin-top: var(--space-1); }
+
+.footer__legal {
+  margin-top: var(--space-1);
+}
+
 .footer__legal a {
-  color: var(--color-gray);
+  color: rgba(247, 245, 240, 0.75);
   text-decoration: none;
   transition: color var(--transition);
 }
 
-.footer__sep { margin: 0 var(--space-2); color: var(--color-gold); }
-.footer__heart { color: #E25555; }
+.footer__sep {
+  margin: 0 var(--space-2);
+  color: #FF7777;
+}
+
+.footer__heart {
+  color: #E25555;
+}
 
 /* Responsive */
 @media (max-width: 900px) {
@@ -210,15 +246,24 @@
     background-position: center, 75% bottom;
   }
 
-  .quote__text { gap: var(--space-2); }
+  .quote__text {
+    gap: var(--space-2);
+  }
 
-  .footer__follow { display: none; }
-  .footer__nav a { padding: 0 var(--space-2); }
+  .footer__follow {
+    display: none;
+  }
+
+  .footer__nav a {
+    padding: 0 var(--space-2);
+  }
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .footer__nav a,
   .footer__icon,
-  .footer__legal a { transition: none; }
+  .footer__legal a {
+    transition: none;
+  }
 }
