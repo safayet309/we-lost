@@ -1,4 +1,3 @@
-
 /* cards.css — We Lost Square Memorial Cards */
 
 /* Gallery */
@@ -78,9 +77,21 @@
     border-color var(--transition);
 }
 
-.memorial-card:focus-visible {
+/* [নতুন] কার্ডের ভেতরের লিংক (ছবি + কারণ + নাম + তারিখ) */
+.memorial-card__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.memorial-card__link:focus-visible {
   outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+  outline-offset: -2px;
+}
+
+.memorial-card:focus-within {
   border-color: var(--color-border-strong);
 }
 
@@ -179,6 +190,106 @@
   line-height: 1.5;
 }
 
+/* [নতুন] Remember bar (কার্ডের নিচে) */
+.remember-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.remember-count {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.remember-count__num {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-red);
+}
+
+.remember-count__label {
+  font-size: var(--fs-xs);
+  color: var(--color-gray);
+}
+
+.remember-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding: 0.65rem 1.1rem;
+
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.remember-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill var(--transition), stroke var(--transition), transform var(--transition);
+}
+
+@media (hover: hover) {
+  .remember-btn:not(.is-remembered):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(24, 54, 83, 0.28);
+  }
+}
+
+.remember-btn:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+.remember-btn:disabled {
+  cursor: default;
+}
+
+.remember-btn.is-remembered {
+  background: var(--color-card);
+  color: var(--color-navy);
+  cursor: default;
+}
+
+.remember-btn.is-remembered svg {
+  fill: var(--color-red);
+  stroke: var(--color-red);
+}
+
+.remember-btn.is-pop svg {
+  animation: remember-pop 0.55s ease;
+}
+
+@keyframes remember-pop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.6); }
+  55%  { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
 /* Responsive Layout */
 @media (max-width: 850px) {
   .gallery__grid {
@@ -207,6 +318,30 @@
     padding: var(--space-2);
   }
 
+  /* [নতুন] মোবাইলে Remember bar */
+  .remember-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .remember-count {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .remember-count__num {
+    font-size: var(--fs-md);
+  }
+
+  .remember-btn {
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+  }
+
   .memorial-card__cause {
     margin: var(--space-2) var(--space-2) 0;
     font-size: 0.72rem;
@@ -225,5 +360,15 @@
 
   .memorial-card:hover {
     transform: none;
+  }
+
+  /* [নতুন] Remember button */
+  .remember-btn,
+  .remember-btn svg {
+    transition: none;
+  }
+
+  .remember-btn.is-pop svg {
+    animation: none;
   }
 }
