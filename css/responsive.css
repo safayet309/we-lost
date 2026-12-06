@@ -1,10 +1,19 @@
+
 /* responsive.css — all screen-size rules in one place */
 
 /* Tablet & mobile navigation */
 @media (max-width: 900px) {
-  .nav__memory { display: none; }
-  .nav__toggle { display: flex; }
-  .nav__mobile-only { display: block; }
+  .nav__memory {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__mobile-only {
+    display: block;
+  }
 
   .nav__links {
     display: none;
@@ -14,15 +23,26 @@
     right: 0;
     flex-direction: column;
     padding: var(--space-3);
-    background: var(--color-charcoal);
+    background: var(--color-card);
     border-bottom: 1px solid var(--color-border);
   }
-  .site-header.nav-open .nav__links { display: flex; }
 
-  /* Tablet gallery: still 3 columns, slightly tighter */
-  .gallery__grid { gap: var(--space-3); }
-  .memorial-card__body { padding: 0.8rem; }
-  .memorial-card__name { font-size: 1.05rem; }
+  .site-header.nav-open .nav__links {
+    display: flex;
+  }
+
+  /* Tablet gallery */
+  .gallery__grid {
+    gap: var(--space-3);
+  }
+
+  .memorial-card__body {
+    padding: 0.8rem;
+  }
+
+  .memorial-card__name {
+    font-size: 1.05rem;
+  }
 }
 
 /* Mobile */
@@ -30,17 +50,48 @@
   .hero {
     min-height: 480px;
     background-image:
-      linear-gradient(90deg, rgba(23, 25, 31, 0.9) 0%, rgba(23, 25, 31, 0.55) 100%),
-      linear-gradient(180deg, transparent 75%, var(--color-charcoal) 100%),
+      linear-gradient(
+        90deg,
+        rgba(247, 245, 240, 0.96) 0%,
+        rgba(247, 245, 240, 0.78) 55%,
+        rgba(247, 245, 240, 0.35) 100%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 75%,
+        var(--color-background) 100%
+      ),
       url("../assets/images/hero-memorial-background.webp");
+
     background-position: 70% center;
   }
-  .stats__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   /* Mobile gallery: exactly 2 cards per row */
-  .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .memorial-card__body { padding: 0.65rem; }
-  .memorial-card__name { font-size: 0.95rem; }
-  .memorial-card__meta { font-size: var(--fs-xs); }
-  .memorial-card__badge { top: 0.5rem; left: 0.5rem; font-size: var(--fs-xs); padding: 0.1rem 0.55rem; }
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .memorial-card__body {
+    padding: 0.65rem;
+  }
+
+  .memorial-card__name {
+    font-size: 0.95rem;
+  }
+
+  .memorial-card__meta {
+    font-size: var(--fs-xs);
+  }
+
+  .memorial-card__badge {
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: var(--fs-xs);
+    padding: 0.1rem 0.55rem;
+  }
 }
