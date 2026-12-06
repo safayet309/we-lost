@@ -1,3 +1,4 @@
+
 /* cards.css — We Lost Square Memorial Cards */
 
 /* Gallery */
@@ -121,17 +122,17 @@
   width: 40px;
   height: 40px;
 
-  background: var(--color-ivory);
-  border: 2px solid var(--color-gold);
+  background: #FFFDFC;
+  border: 2px solid #183653;
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
 
 .memorial-card__ribbon svg {
   width: 24px;
   height: 24px;
-  fill: #000;
+  fill: #000000;
 }
 
 /* Cause of Death — Text Only */
