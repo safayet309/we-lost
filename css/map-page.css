@@ -1,0 +1,240 @@
+/* map-page.css — 3D district map (map.html) */
+
+.map-status {
+  text-align: center;
+  color: var(--color-gray);
+  margin: var(--space-4) 0;
+}
+
+.map-status[hidden],
+.map-layout[hidden] {
+  display: none;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Map */
+.map-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.map3d {
+  width: 100%;
+  height: 620px;
+  overflow: hidden;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.map-tools {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.map-btn {
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-navy);
+  background: var(--color-graphite);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.map-btn:hover,
+.map-btn[aria-pressed="true"] {
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+.map-btn:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* Legend */
+.map-legend {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: var(--fs-xs);
+  color: var(--color-gray);
+  background: rgba(255, 253, 252, 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.map-legend__swatch {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Hover popup (MapLibre) */
+.maplibregl-popup-content {
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.map-tip__name {
+  display: block;
+  font-weight: 600;
+}
+
+.map-tip__count {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-red);
+}
+
+/* Side panel */
+.map-side {
+  min-width: 0;
+}
+
+.map-panel {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-graphite);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.map-panel__title {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--color-navy);
+}
+
+.map-panel__count {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-gray);
+}
+
+.map-panel__count strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--color-red);
+}
+
+.map-panel__people {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.map-panel__people li {
+  border-top: 1px solid var(--color-border);
+}
+
+.map-panel__people a {
+  display: block;
+  padding: 8px 2px;
+  color: var(--color-navy);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+
+.map-panel__people a:hover {
+  color: var(--color-red);
+}
+
+.map-panel__people small {
+  display: block;
+  color: var(--color-gray);
+}
+
+.map-rank__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-md);
+  color: var(--color-navy);
+}
+
+.map-rank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.map-rank__btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--color-navy);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.map-rank__btn:hover,
+.map-rank__btn[aria-current="true"] {
+  background: rgba(24, 54, 83, 0.08);
+}
+
+.map-rank__btn:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: -2px;
+}
+
+.map-rank__num {
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map3d {
+    height: 480px;
+  }
+}
+
+@media (max-width: 520px) {
+  .map3d {
+    height: 420px;
+  }
+
+  .map-legend {
+    display: none;
+  }
+}
