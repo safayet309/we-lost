@@ -1,7 +1,7 @@
 /* map-page.js — 3D district map (MapLibre GL, no map tiles needed)
    Needs:  data/bangladesh-districts.json  (64 districts, GeoJSON)
    Each district rises in height and darkens with the number of people remembered. */
-(function () { 
+(function () {
   'use strict';
 
   var GEOJSON_URL = 'data/bangladesh-districts.json';
@@ -23,6 +23,27 @@
     sirajgonj: 'sirajganj', maulvibazar2: 'moulvibazar'
   };
 
+  // Bangla district names (spaces removed) -> same key as the English name
+  var BN = {
+    'বাগেরহাট': 'bagerhat', 'বান্দরবান': 'bandarban', 'বরগুনা': 'barguna', 'বরিশাল': 'barishal',
+    'ভোলা': 'bhola', 'বগুড়া': 'bogura', 'ব্রাহ্মণবাড়িয়া': 'brahmanbaria', 'চাঁদপুর': 'chandpur',
+    'চাঁপাইনবাবগঞ্জ': 'chapainawabganj', 'চট্টগ্রাম': 'chattogram', 'চুয়াডাঙ্গা': 'chuadanga',
+    'কক্সবাজার': 'coxsbazar', 'কুমিল্লা': 'cumilla', 'ঢাকা': 'dhaka', 'দিনাজপুর': 'dinajpur',
+    'ফরিদপুর': 'faridpur', 'ফেনী': 'feni', 'গাইবান্ধা': 'gaibandha', 'গাজীপুর': 'gazipur',
+    'গোপালগঞ্জ': 'gopalganj', 'হবিগঞ্জ': 'habiganj', 'জামালপুর': 'jamalpur', 'যশোর': 'jashore',
+    'ঝালকাঠি': 'jhalakathi', 'ঝিনাইদহ': 'jhenaidah', 'জয়পুরহাট': 'jaipurhat', 'খাগড়াছড়ি': 'khagrachari',
+    'খুলনা': 'khulna', 'কিশোরগঞ্জ': 'kishoreganj', 'কুড়িগ্রাম': 'kurigram', 'কুষ্টিয়া': 'kushtia',
+    'লক্ষ্মীপুর': 'laxmipur', 'লালমনিরহাট': 'lalmonirhat', 'মাদারীপুর': 'madaripur', 'মাগুরা': 'magura',
+    'মানিকগঞ্জ': 'manikganj', 'মেহেরপুর': 'meherpur', 'মৌলভীবাজার': 'moulvibazar', 'মুন্সিগঞ্জ': 'munshiganj',
+    'ময়মনসিংহ': 'mymensingh', 'নওগাঁ': 'naogaon', 'নড়াইল': 'narail', 'নারায়ণগঞ্জ': 'narayanganj',
+    'নরসিংদী': 'narsinghdi', 'নাটোর': 'natore', 'নেত্রকোণা': 'netrakona', 'নেত্রকোনা': 'netrakona',
+    'নীলফামারী': 'nilphamari', 'নীলফামারি': 'nilphamari', 'নোয়াখালী': 'noakhali', 'পাবনা': 'pabna',
+    'পঞ্চগড়': 'panchagarh', 'পটুয়াখালী': 'patuakhali', 'পিরোজপুর': 'pirojpur', 'রাজবাড়ী': 'rajbari',
+    'রাজশাহী': 'rajshahi', 'রাঙ্গামাটি': 'rangamati', 'রাঙামাটি': 'rangamati', 'রংপুর': 'rangpur',
+    'সাতক্ষীরা': 'satkhira', 'শরীয়তপুর': 'shariatpur', 'শেরপুর': 'sherpur', 'সিরাজগঞ্জ': 'sirajganj',
+    'সুনামগঞ্জ': 'sunamganj', 'সিলেট': 'sylhet', 'টাঙ্গাইল': 'tangail', 'ঠাকুরগাঁও': 'thakurgaon'
+  };
+
   var STOPS = ['#F1D9D4', '#E5A89E', '#D6685F', '#C62828', '#8E1B1B'];
   var NONE_COLOR = '#E4E1DA';
   var HOVER_COLOR = '#2E5B87';
@@ -39,7 +60,7 @@
   if (!layoutEl) return;
 
   var map, popup, hoverKey = null, selectedKey = null, rotating = false, rafId = null;
-  var geo, byKey = {}, recordsByKey = {}, maxCount = 0;
+  var geo, byKey = {}, recordsByKey = {}, maxCount = 0, unmatched = [];
 
   /* ---------- helpers ---------- */
   function el(tag, className, text) {
@@ -50,6 +71,9 @@
   }
 
   function canon(name) {
+    var bn = String(name || '').replace(/[\s\u200c\u200d]+/g, '').replace(/জেলা$/, '');
+    if (BN[bn]) return BN[bn];
+
     var k = String(name || '')
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/[^a-z]/g, '')
@@ -104,7 +128,10 @@
 
     records.forEach(function (r) {
       var key = canon(r.district);
-      if (!key) return;
+      if (!key) {
+        if (r.district) unmatched.push(String(r.district));
+        return;
+      }
       (recordsByKey[key] = recordsByKey[key] || []).push(r);
     });
 
@@ -125,6 +152,7 @@
 
     Object.keys(recordsByKey).forEach(function (k) {
       if (!byKey[k]) {
+        unmatched.push(String(recordsByKey[k][0].district));
         console.warn('We Lost map: no map area matches the district "' + recordsByKey[k][0].district + '".');
       }
     });
@@ -331,6 +359,15 @@
     });
   }
 
+  function showUnmatched() {
+    if (!unmatched.length) return;
+    var names = unmatched.filter(function (n, i) { return unmatched.indexOf(n) === i; });
+    var note = el('p', 'map-status',
+      'Some records could not be placed on the map because the district name was not recognised: ' +
+      names.join(', ') + '. Please check the spelling of the district in the admin panel.');
+    layoutEl.parentNode.insertBefore(note, layoutEl);
+  }
+
   /* ---------- buttons ---------- */
   function bindButtons() {
     document.getElementById('btn-reset').addEventListener('click', function () {
@@ -348,9 +385,8 @@
 
   /* ---------- start ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-   if (typeof WeLostData === 'undefined') { fail('The map could not be loaded.'); return; }
+    if (typeof WeLostData === 'undefined') { fail('The map could not be loaded.'); return; }
     if (!window.maplibregl) { fail('The map library could not be loaded. Check your internet connection.'); return; }
-      if (typeof WeLostData === 'undefined') { fail('The statistics could not be loaded.'); return; }
 
     Promise.all([
       WeLostData.getAll(),
@@ -367,6 +403,7 @@
         buildLegend();
         buildRank();
         bindButtons();
+        showUnmatched();
         startMap();
       })
       .catch(function (err) {
