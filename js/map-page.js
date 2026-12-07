@@ -348,9 +348,9 @@
 
   /* ---------- start ---------- */
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.WeLostData) { fail('The map could not be loaded.'); return; }
+   if (typeof WeLostData === 'undefined') { fail('The map could not be loaded.'); return; }
     if (!window.maplibregl) { fail('The map library could not be loaded. Check your internet connection.'); return; }
-    if (!maplibregl.supported()) { fail('Your browser does not support 3D maps (WebGL).'); return; }
+      if (typeof WeLostData === 'undefined') { fail('The statistics could not be loaded.'); return; }
 
     Promise.all([
       WeLostData.getAll(),
