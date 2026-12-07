@@ -1,7 +1,7 @@
 /* map-page.js — 3D district map (MapLibre GL, no map tiles needed)
    Needs:  data/bangladesh-districts.json  (64 districts, GeoJSON)
    Each district rises in height and darkens with the number of people remembered. */
-(function () {
+(function () { 
   'use strict';
 
   var GEOJSON_URL = 'data/bangladesh-districts.json';
