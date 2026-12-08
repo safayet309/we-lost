@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Submit a Memorial — We Lost</title>
+  <meta name="description" content="Share the story of someone lost in Bangladesh. Every submission is reviewed before it is published.">
+  <link rel="canonical" href="https://safayet309.github.io/we-lost/submit.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#17191F">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="We Lost">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Submit a Memorial — We Lost">
+  <meta property="og:description" content="Share the story of someone lost in Bangladesh.">
+  <meta property="og:url" content="https://safayet309.github.io/we-lost/submit.html">
+  <meta property="og:image" content="https://safayet309.github.io/we-lost/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Submit a Memorial — We Lost">
+  <meta name="twitter:description" content="Share the story of someone lost in Bangladesh.">
+  <meta name="twitter:image" content="https://safayet309.github.io/we-lost/assets/images/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/submit-page.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Supabase and Submit Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/submit-page.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+
+    <nav class="container nav" aria-label="Main navigation">
+
+      <a class="nav__logo" href="index.html" aria-label="We Lost home">
+        <img src="assets/logo/logo-light.svg" alt="We Lost — Every Life Leaves a Memory">
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+
+        <li>
+          <a href="index.html">Home</a>
+        </li>
+
+        <li>
+          <a href="about.html">About</a>
+        </li>
+
+        <li>
+          <a href="index.html#search">Search</a>
+        </li>
+
+        <li>
+          <a href="timeline.html">Timeline</a>
+        </li>
+
+        <li>
+          <a href="statistics.html">Statistics</a>
+        </li>
+
+        <li>
+          <a href="map.html">Map</a>
+        </li>
+
+        <li>
+          <a href="contact.html">Contact</a>
+        </li>
+
+        <li class="nav__mobile-only">
+          <a href="index.html#in-memory">In Memory</a>
+        </li>
+
+      </ul>
+
+      <a class="btn btn-outline nav__memory" href="index.html#in-memory">
+        In Memory
+      </a>
+
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </nav>
+
+  </header>
+
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+
+      <div class="container">
+
+        <h1>Submit a Memorial</h1>
+
+        <p class="page-hero__lead">
+          Help us remember someone lost in Bangladesh. Every submission is read and checked by our team before anything is published.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- Submit Form -->
+    <section class="page-content">
+
+      <div class="container">
+
+        <form class="contact-form submit-form" id="submit-form" novalidate>
+
+          <!-- About the person -->
+          <h2 class="submit-form__heading">About the person</h2>
+
+          <div class="contact-form__field">
+            <label for="full-name">Full name <span class="submit-form__req">*</span></label>
+            <input id="full-name" name="full_name" type="text" maxlength="150" required>
+          </div>
+
+          <div class="submit-form__row">
+
+            <div class="contact-form__field">
+              <label for="death-date">Date of death</label>
+              <input id="death-date" name="death_date" type="date">
+            </div>
+
+            <div class="contact-form__field">
+              <label for="incident-category">Kind of incident</label>
+              <select id="incident-category" name="incident_category">
+                <option value="">Select</option>
+                <option value="Road Accident">Road Accident</option>
+                <option value="Rail Accident">Rail Accident</option>
+                <option value="Water Transport Accident">Water Transport Accident</option>
+                <option value="Natural Disaster">Natural Disaster</option>
+                <option value="Fire">Fire</option>
+                <option value="Violence">Violence</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="submit-form__row">
+
+            <div class="contact-form__field">
+              <label for="district">District</label>
+              <input id="district" name="district" type="text" maxlength="100" list="district-list" autocomplete="off">
+              <datalist id="district-list">
+                <option value="Bagerhat"></option>
+                <option value="Bandarban"></option>
+                <option value="Barguna"></option>
+                <option value="Barishal"></option>
+                <option value="Bhola"></option>
+                <option value="Bogura"></option>
+                <option value="Brahmanbaria"></option>
+                <option value="Chandpur"></option>
+                <option value="Chapainawabganj"></option>
+                <option value="Chattogram"></option>
+                <option value="Chuadanga"></option>
+                <option value="Cox's Bazar"></option>
+                <option value="Cumilla"></option>
+                <option value="Dhaka"></option>
+                <option value="Dinajpur"></option>
+                <option value="Faridpur"></option>
+                <option value="Feni"></option>
+                <option value="Gaibandha"></option>
+                <option value="Gazipur"></option>
+                <option value="Gopalganj"></option>
+                <option value="Habiganj"></option>
+                <option value="Jamalpur"></option>
+                <option value="Jashore"></option>
+                <option value="Jhalokati"></option>
+                <option value="Jhenaidah"></option>
+                <option value="Joypurhat"></option>
+                <option value="Khagrachhari"></option>
+                <option value="Khulna"></option>
+                <option value="Kishoreganj"></option>
+                <option value="Kurigram"></option>
+                <option value="Kushtia"></option>
+                <option value="Lakshmipur"></option>
+                <option value="Lalmonirhat"></option>
+                <option value="Madaripur"></option>
+                <option value="Magura"></option>
+                <option value="Manikganj"></option>
+                <option value="Meherpur"></option>
+                <option value="Moulvibazar"></option>
+                <option value="Munshiganj"></option>
+                <option value="Mymensingh"></option>
+                <option value="Naogaon"></option>
+                <option value="Narail"></option>
+                <option value="Narayanganj"></option>
+                <option value="Narsingdi"></option>
+                <option value="Natore"></option>
+                <option value="Netrakona"></option>
+                <option value="Nilphamari"></option>
+                <option value="Noakhali"></option>
+                <option value="Pabna"></option>
+                <option value="Panchagarh"></option>
+                <option value="Patuakhali"></option>
+                <option value="Pirojpur"></option>
+                <option value="Rajbari"></option>
+                <option value="Rajshahi"></option>
+                <option value="Rangamati"></option>
+                <option value="Rangpur"></option>
+                <option value="Satkhira"></option>
+                <option value="Shariatpur"></option>
+                <option value="Sherpur"></option>
+                <option value="Sirajganj"></option>
+                <option value="Sunamganj"></option>
+                <option value="Sylhet"></option>
+                <option value="Tangail"></option>
+                <option value="Thakurgaon"></option>
+              </datalist>
+            </div>
+
+            <div class="contact-form__field">
+              <label for="hometown">Hometown</label>
+              <input id="hometown" name="hometown" type="text" maxlength="150">
+            </div>
+
+          </div>
+
+          <div class="contact-form__field">
+            <label for="death-location">Place of the incident</label>
+            <input id="death-location" name="death_location" type="text" maxlength="300">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="cause-of-death">Cause of death (a few words)</label>
+            <input id="cause-of-death" name="cause_of_death" type="text" maxlength="150" placeholder="For example: Road accident">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="incident-description">What happened? <span class="submit-form__req">*</span></label>
+            <textarea id="incident-description" name="incident_description" maxlength="4000" required></textarea>
+            <p class="contact-form__hint">Please write only what you know to be true. At least 30 characters.</p>
+          </div>
+
+          <!-- Source -->
+          <h2 class="submit-form__heading">Source</h2>
+
+          <div class="contact-form__field">
+            <label for="source-title">Name of the news report or source</label>
+            <input id="source-title" name="source_title" type="text" maxlength="300">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="source-url">Link to the source</label>
+            <input id="source-url" name="source_url" type="url" maxlength="500" placeholder="https://">
+            <p class="contact-form__hint">A reliable news link helps us verify the story faster.</p>
+          </div>
+
+          <!-- Photo -->
+          <h2 class="submit-form__heading">Photograph (optional)</h2>
+
+          <div class="contact-form__field">
+            <label for="photo">Photo of the person</label>
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="contact-form__hint">JPG, PNG or WEBP, up to 8 MB. A clear, front-facing photo works best.</p>
+            <div class="submit-form__preview" id="photo-preview" hidden></div>
+          </div>
+
+          <label class="submit-form__check" id="photo-permission-row" hidden>
+            <input type="checkbox" id="photo-permission" name="photo_permission">
+            <span>I own this photo, or I have permission from its owner or the family to share it here.</span>
+          </label>
+
+          <!-- About you -->
+          <h2 class="submit-form__heading">About you</h2>
+          <p class="contact-form__hint">Your name and email are private. They are never shown on the website. We only use them if we need to confirm something.</p>
+
+          <div class="submit-form__row">
+
+            <div class="contact-form__field">
+              <label for="submitter-name">Your name <span class="submit-form__req">*</span></label>
+              <input id="submitter-name" name="submitter_name" type="text" maxlength="100" autocomplete="name" required>
+            </div>
+
+            <div class="contact-form__field">
+              <label for="submitter-email">Your email <span class="submit-form__req">*</span></label>
+              <input id="submitter-email" name="submitter_email" type="email" maxlength="200" autocomplete="email" required>
+            </div>
+
+          </div>
+
+          <div class="contact-form__field">
+            <label for="relationship">Your relation to the person</label>
+            <select id="relationship" name="relationship">
+              <option value="">Select</option>
+              <option value="Family member">Family member</option>
+              <option value="Friend">Friend</option>
+              <option value="Neighbour or colleague">Neighbour or colleague</option>
+              <option value="Witness">Witness</option>
+              <option value="Read about it in the news">Read about it in the news</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <label class="submit-form__check">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>I confirm that the information is true to the best of my knowledge, and I understand that it will be reviewed before it is published. <span class="submit-form__req">*</span></span>
+          </label>
+
+          <!-- Spam Trap: Leave Empty -->
+          <div class="contact-form__trap" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn-gold" type="submit">
+            Submit for review
+          </button>
+
+          <p class="contact-form__status" id="submit-status" role="status" aria-live="polite"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="container footer__inner">
+
+      <!-- Footer Brand -->
+      <a class="footer__brand" href="index.html" aria-label="We Lost home">
+
+        <img
+          src="assets/logo/logo.svg"
+          alt="We Lost — Every Life Leaves a Memory"
+          width="200"
+          height="61"
+        >
+
+      </a>
+
+
+      <!-- Footer Navigation -->
+      <nav class="footer__nav" aria-label="Footer navigation">
+
+        <ul>
+
+          <li>
+            <a href="about.html">About</a>
+          </li>
+
+          <li>
+            <a href="index.html#search">Search</a>
+          </li>
+
+          <li>
+            <a href="timeline.html">Timeline</a>
+          </li>
+
+          <li>
+            <a href="statistics.html">Statistics</a>
+          </li>
+
+          <li>
+            <a href="map.html">Map</a>
+          </li>
+
+          <li>
+            <a href="contact.html">Contact</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+      <!-- Social Links -->
+      <div class="footer__social">
+
+        <span class="footer__follow">
+          Follow Us:
+        </span>
+
+
+        <!-- Facebook -->
+        <a class="footer__icon" href="#" aria-label="Facebook">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V13h2.7v8z"/>
+          </svg>
+
+        </a>
+
+
+        <!-- YouTube -->
+        <a class="footer__icon" href="#" aria-label="YouTube">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M6.5 6h11A3.5 3.5 0 0121 9.5v5a3.5 3.5 0 01-3.5 3.5h-11A3.5 3.5 0 013 14.5v-5A3.5 3.5 0 016.5 6zM10 9.2v5.6l5-2.8z"
+            />
+          </svg>
+
+        </a>
+
+
+        <!-- X / Twitter -->
+        <a class="footer__icon" href="#" aria-label="X (Twitter)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M6 5l12 14M18 5L6 19"/>
+          </svg>
+
+        </a>
+
+
+        <!-- Instagram -->
+        <a class="footer__icon" href="#" aria-label="Instagram">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="5"/>
+
+            <circle cx="12" cy="12" r="3.6"/>
+
+            <circle
+              cx="16.8"
+              cy="7.2"
+              r="0.6"
+              fill="currentColor"
+            />
+
+          </svg>
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer Bottom -->
+    <div class="footer__bottom">
+
+      <div class="container">
+
+        <p class="footer__copy">
+
+          © <span data-year>2026</span> We Lost.
+          A Digital Memorial of Lives Lost in Bangladesh.
+
+          <span class="footer__sep">|</span>
+
+          Built with
+          <span class="footer__heart" aria-label="love">❤</span>
+          for a more compassionate world.
+
+        </p>
+
+
+        <p class="footer__legal">
+
+          <a href="privacy.html">Privacy Policy</a>
+
+          <span class="footer__sep">|</span>
+
+          <a href="contact.html#correction">
+            Correction or Removal Request
+          </a>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
