@@ -2,6 +2,7 @@
 /**
  * We Lost — Admin Controller
  * Supabase Database + Storage
+ * Dynamic Incident Category Integration
  */
 
 (function () {
@@ -85,6 +86,110 @@
     return true;
   }
 
+  // ==========================================
+  // DYNAMIC INCIDENT CATEGORY SYSTEM
+  // ==========================================
+
+  // Load active incident categories from Supabase.
+  async function loadIncidentCategories(form) {
+    const field = form.elements.namedItem("incident_category");
+
+    if (!field || field.tagName !== "SELECT") {
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("incident_categories")
+      .select("category_name")
+      .eq("is_active", true)
+      .order("category_name", { ascending: true });
+
+    if (error) {
+      throw new Error(
+        "Could not load incident categories: " + error.message
+      );
+    }
+
+    const previousValue = field.value;
+    const categories = data || [];
+
+    const fragment = document.createDocumentFragment();
+
+    // Default option.
+    const placeholder = document.createElement("option");
+
+    placeholder.value = "";
+    placeholder.textContent = "Select category";
+
+    fragment.appendChild(placeholder);
+
+    // Add categories from Supabase.
+    categories.forEach(function (item) {
+      const option = document.createElement("option");
+
+      option.value = item.category_name;
+      option.textContent = item.category_name;
+
+      fragment.appendChild(option);
+    });
+
+    // Preserve a category belonging to an older record.
+    if (
+      previousValue &&
+      !categories.some(function (item) {
+        return item.category_name === previousValue;
+      })
+    ) {
+      const legacyOption = document.createElement("option");
+
+      legacyOption.value = previousValue;
+      legacyOption.textContent =
+        previousValue + " (existing record)";
+
+      fragment.appendChild(legacyOption);
+    }
+
+    field.replaceChildren(fragment);
+
+    if (previousValue) {
+      field.value = previousValue;
+    }
+  }
+
+  // Preserve old category values when editing existing memorials.
+  function ensureCategoryOption(form, categoryValue) {
+    const field = form.elements.namedItem("incident_category");
+
+    if (
+      !field ||
+      field.tagName !== "SELECT" ||
+      categoryValue === undefined ||
+      categoryValue === null ||
+      categoryValue === ""
+    ) {
+      return;
+    }
+
+    const value = String(categoryValue);
+
+    const exists = Array.from(field.options).some(function (option) {
+      return option.value === value;
+    });
+
+    if (!exists) {
+      const option = document.createElement("option");
+
+      option.value = value;
+      option.textContent = value + " (existing record)";
+
+      field.appendChild(option);
+    }
+  }
+
+  // ==========================================
+  // FORM FIELD MANAGEMENT
+  // ==========================================
+
   function setField(form, name, value) {
     const field = form.elements.namedItem(name);
 
@@ -106,6 +211,10 @@
   }
 
   function populateForm(form, record) {
+
+    // Preserve an old category even if it is no longer active.
+    ensureCategoryOption(form, record.incident_category);
+
     const fields = [
       "full_name",
       "death_date",
@@ -130,8 +239,13 @@
     });
 
     currentPhotoUrl = record.photograph_url || "";
+
     showPhoto(currentPhotoUrl);
   }
+
+  // ==========================================
+  // PHOTO PREVIEW
+  // ==========================================
 
   function showPhoto(source) {
     const preview = $("#photo-preview");
@@ -148,10 +262,14 @@
       '" alt="Memorial photograph preview">';
   }
 
-  // Convert selected image to optimized WEBP.
+  // ==========================================
+  // IMAGE CONVERSION TO WEBP
+  // ==========================================
+
   function convertToWebP(file) {
     return new Promise(function (resolve, reject) {
       const objectUrl = URL.createObjectURL(file);
+
       const image = new Image();
 
       image.onload = function () {
@@ -175,13 +293,16 @@
           );
 
           const canvas = document.createElement("canvas");
+
           canvas.width = width;
           canvas.height = height;
 
           const context = canvas.getContext("2d");
 
           if (!context) {
-            throw new Error("Image processing is not supported.");
+            throw new Error(
+              "Image processing is not supported."
+            );
           }
 
           context.drawImage(image, 0, 0, width, height);
@@ -192,7 +313,9 @@
 
               if (!blob || blob.type !== "image/webp") {
                 reject(
-                  new Error("WEBP conversion failed in this browser.")
+                  new Error(
+                    "WEBP conversion failed in this browser."
+                  )
                 );
                 return;
               }
@@ -211,12 +334,19 @@
 
       image.onerror = function () {
         URL.revokeObjectURL(objectUrl);
-        reject(new Error("Could not read the selected image."));
+
+        reject(
+          new Error("Could not read the selected image.")
+        );
       };
 
       image.src = objectUrl;
     });
   }
+
+  // ==========================================
+  // SLUG GENERATION
+  // ==========================================
 
   function createSlug(name) {
     const base = String(name)
@@ -232,15 +362,21 @@
     return (base || "memorial") + "-" + suffix;
   }
 
+  // ==========================================
+  // PHOTO UPLOAD
+  // ==========================================
+
   async function uploadPhoto(file) {
     const webpBlob = await convertToWebP(file);
 
     const uniquePart =
       window.crypto?.randomUUID
         ? window.crypto.randomUUID()
-        : Date.now() + "-" + Math.random().toString(36).slice(2);
+        : Date.now() + "-" +
+          Math.random().toString(36).slice(2);
 
-    const filePath = new Date().getFullYear() +
+    const filePath =
+      new Date().getFullYear() +
       "/" + uniquePart + ".webp";
 
     const { error } = await supabaseClient.storage
@@ -265,26 +401,41 @@
     };
   }
 
+  // ==========================================
+  // COLLECT FORM DATA
+  // ==========================================
+
   function collectFormData(form) {
     const formData = new FormData(form);
+
     const values = {};
 
     formData.forEach(function (value, key) {
       if (key === "photo") return;
+
       values[key] = value;
     });
 
-    values.full_name = String(values.full_name || "").trim();
+    values.full_name = String(
+      values.full_name || ""
+    ).trim();
 
     values.death_date = values.death_date || null;
+
     values.death_time = values.death_time || null;
+
     values.source_publication_date =
       values.source_publication_date || null;
 
-    values.is_published = values.is_published === "true";
+    values.is_published =
+      values.is_published === "true";
 
     return values;
   }
+
+  // ==========================================
+  // SAVE MEMORIAL RECORD
+  // ==========================================
 
   async function saveRecord(form, mode, recordId) {
     const values = collectFormData(form);
@@ -299,7 +450,9 @@
       let photographUrl = currentPhotoUrl;
 
       if (selectedPhoto) {
-        showMessage("Converting and uploading photograph...");
+        showMessage(
+          "Converting and uploading photograph..."
+        );
 
         const uploaded = await uploadPhoto(selectedPhoto);
 
@@ -314,6 +467,7 @@
       };
 
       if (mode === "add") {
+
         payload.slug = createSlug(values.full_name);
 
         const { error } = await supabaseClient
@@ -323,6 +477,7 @@
         if (error) throw error;
 
       } else {
+
         const { error } = await supabaseClient
           .from("memorials")
           .update(payload)
@@ -331,13 +486,16 @@
         if (error) throw error;
       }
 
-      showMessage("Memorial record saved successfully.");
+      showMessage(
+        "Memorial record saved successfully."
+      );
 
       window.setTimeout(function () {
         window.location.href = "dashboard.html";
       }, 900);
 
     } catch (error) {
+
       // Remove newly uploaded image if database save fails.
       if (uploadedPath) {
         await supabaseClient.storage
@@ -349,28 +507,65 @@
     }
   }
 
+  // ==========================================
+  // INITIALIZE ADD / EDIT FORM
+  // ==========================================
+
   async function initForm() {
     const form = $("#memorial-form");
 
     if (!form) return;
 
     const mode = document.body.dataset.mode || "add";
+
     currentMode = mode;
 
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
     const recordId = params.get("id");
 
     const photoInput = $("#photo-file");
 
     try {
+
+      // Verify administrator.
       const allowed = await requireAdmin();
 
       if (!allowed) return;
 
-      // Load existing record for editing.
+      // ========================================
+      // LOAD DYNAMIC INCIDENT CATEGORIES
+      // ========================================
+
+      try {
+
+        await loadIncidentCategories(form);
+
+      } catch (categoryError) {
+
+        console.error(
+          "Incident category loading failed:",
+          categoryError
+        );
+
+        showMessage(
+          "Incident categories could not be loaded. Please check the category table and permissions.",
+          "error"
+        );
+      }
+
+      // ========================================
+      // LOAD EXISTING RECORD FOR EDITING
+      // ========================================
+
       if (mode === "edit") {
+
         if (!recordId) {
-          throw new Error("No memorial record ID was provided.");
+          throw new Error(
+            "No memorial record ID was provided."
+          );
         }
 
         showMessage("Loading memorial record...");
@@ -384,80 +579,140 @@
         if (error) throw error;
 
         if (!data) {
-          throw new Error("Memorial record was not found.");
+          throw new Error(
+            "Memorial record was not found."
+          );
         }
 
         currentRecord = data;
+
         populateForm(form, data);
 
-        showMessage("Record loaded. You can now edit it.");
+        showMessage(
+          "Record loaded. You can now edit it."
+        );
       }
 
-      // Select and preview image.
+      // ========================================
+      // PHOTO SELECTION AND PREVIEW
+      // ========================================
+
       if (photoInput) {
-        photoInput.addEventListener("change", function () {
-          const file = photoInput.files?.[0];
 
-          if (!file) return;
+        photoInput.addEventListener(
+          "change",
+          function () {
 
-          if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-            showMessage("Please choose a JPG, PNG or WEBP image.", "error");
-            photoInput.value = "";
-            return;
+            const file = photoInput.files?.[0];
+
+            if (!file) return;
+
+            if (
+              ![
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+              ].includes(file.type)
+            ) {
+
+              showMessage(
+                "Please choose a JPG, PNG or WEBP image.",
+                "error"
+              );
+
+              photoInput.value = "";
+
+              return;
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+
+              showMessage(
+                "Image must be smaller than 8 MB.",
+                "error"
+              );
+
+              photoInput.value = "";
+
+              return;
+            }
+
+            selectedPhoto = file;
+
+            // Clean up previous temporary preview URL.
+            if (previewObjectUrl) {
+              URL.revokeObjectURL(previewObjectUrl);
+            }
+
+            previewObjectUrl = URL.createObjectURL(file);
+
+            showPhoto(previewObjectUrl);
+
+            showMessage(
+              "Image selected. It will be converted to WEBP and uploaded when you save."
+            );
           }
-
-          if (file.size > MAX_FILE_SIZE) {
-            showMessage("Image must be smaller than 8 MB.", "error");
-            photoInput.value = "";
-            return;
-          }
-
-          selectedPhoto = file;
-
-          // Clean up the previous temporary preview URL.
-          if (previewObjectUrl) {
-            URL.revokeObjectURL(previewObjectUrl);
-          }
-
-          previewObjectUrl = URL.createObjectURL(file);
-          showPhoto(previewObjectUrl);
-
-          showMessage(
-            "Image selected. It will be converted to WEBP and uploaded when you save."
-          );
-        });
+        );
       }
 
-      // Save new or updated record.
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+      // ========================================
+      // SAVE NEW OR UPDATED MEMORIAL
+      // ========================================
 
-        if (!form.reportValidity()) return;
+      form.addEventListener(
+        "submit",
+        async function (event) {
 
-        setLoading(true);
-        showMessage("Saving memorial record...");
+          event.preventDefault();
 
-        try {
-          await saveRecord(form, mode, recordId);
-        } catch (error) {
+          if (!form.reportValidity()) return;
+
+          setLoading(true);
+
           showMessage(
-            error.message || "Could not save the memorial record.",
-            "error"
+            "Saving memorial record..."
           );
 
-          setLoading(false);
+          try {
+
+            await saveRecord(
+              form,
+              mode,
+              recordId
+            );
+
+          } catch (error) {
+
+            showMessage(
+              error.message ||
+              "Could not save the memorial record.",
+              "error"
+            );
+
+            setLoading(false);
+          }
         }
-      });
+      );
 
       setLoading(false);
 
     } catch (error) {
+
       showMessage(
-        error.message || "Admin access could not be verified.",
+        error.message ||
+        "Admin access could not be verified.",
         "error"
       );
     }
   }
 
-  document.addEventListener("DOMContentLoaded", initForm);
+  // ==========================================
+  // INITIALIZE
+  // ==========================================
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initForm
+  );
+
 })();
