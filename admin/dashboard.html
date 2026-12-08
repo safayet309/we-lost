@@ -1,8 +1,9 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-    <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191F">
 
@@ -15,6 +16,41 @@
 
   <link rel="stylesheet" href="admin.css">
   <link rel="stylesheet" href="requests.css">
+
+  <style>
+    .category-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 14px;
+      margin: 18px 0 10px;
+    }
+
+    .category-form .field {
+      min-width: 0;
+    }
+
+    .category-form .button {
+      white-space: nowrap;
+    }
+
+    .category-panel-feedback {
+      min-height: 20px;
+      margin: 8px 0 14px;
+      font-size: 12px;
+      color: var(--success);
+    }
+
+    @media (max-width: 650px) {
+      .category-form {
+        grid-template-columns: 1fr;
+      }
+
+      .category-form .button {
+        width: 100%;
+      }
+    }
+  </style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="../js/supabase-client.js" defer></script>
@@ -32,7 +68,6 @@
       <span class="preview-label">ADMIN PANEL</span>
       <a class="text-link" href="../index.html">View website ↗</a>
       <a class="text-link" href="submissions.html">Submissions</a>
-      <a class="text-link" href="categories.html"> Incident Categories </a>
       <button class="button button-quiet" id="logout-button" type="button">
         Logout
       </button>
@@ -60,8 +95,86 @@
       Memorial records are loaded from your Supabase project.
     </div>
 
-    <p id="dashboard-feedback" class="form-feedback"
-       role="status" aria-live="polite"></p>
+    <!-- INCIDENT CATEGORY MANAGEMENT -->
+
+    <section class="panel" id="category-management-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Incident categories</h2>
+          <p class="muted">
+            Add and manage the categories used by the website forms.
+          </p>
+        </div>
+
+        <span class="status" id="category-count">Loading...</span>
+      </div>
+
+      <form id="category-form" class="category-form">
+
+        <label class="field" for="category-name">
+          New category name
+
+          <input
+            id="category-name"
+            name="category_name"
+            type="text"
+            maxlength="80"
+            minlength="2"
+            placeholder="e.g. Building Collapse"
+            autocomplete="off"
+            required
+          >
+        </label>
+
+        <button
+          class="button button-primary"
+          id="add-category-button"
+          type="submit"
+        >
+          + Add category
+        </button>
+
+      </form>
+
+      <p
+        id="category-feedback"
+        class="category-panel-feedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Category name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="category-table">
+            <tr>
+              <td colspan="2" class="table-message">
+                Checking administrator access...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+    <p
+      id="dashboard-feedback"
+      class="form-feedback"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <!-- ARCHIVE STATISTICS -->
 
     <section class="stats-grid" aria-label="Archive summary">
 
@@ -87,6 +200,8 @@
 
     </section>
 
+    <!-- MEMORIAL RECORDS -->
+
     <section class="panel">
 
       <div class="panel-heading">
@@ -107,6 +222,7 @@
       </div>
 
       <div class="table-wrap">
+
         <table>
           <thead>
             <tr>
@@ -126,9 +242,12 @@
             </tr>
           </tbody>
         </table>
+
       </div>
 
     </section>
+
+    <!-- CONTACT AND CORRECTION REQUESTS -->
 
     <section class="panel" id="requests-panel">
 
@@ -140,7 +259,11 @@
           </p>
         </div>
 
-        <select class="search-input" id="request-filter" aria-label="Filter requests">
+        <select
+          class="search-input"
+          id="request-filter"
+          aria-label="Filter requests"
+        >
           <option value="all">All requests</option>
           <option value="new">New</option>
           <option value="in_review">In review</option>
@@ -148,8 +271,12 @@
         </select>
       </div>
 
-      <p id="requests-feedback" class="form-feedback"
-         role="status" aria-live="polite"></p>
+      <p
+        id="requests-feedback"
+        class="form-feedback"
+        role="status"
+        aria-live="polite"
+      ></p>
 
       <div id="requests-list" class="requests-list">
         <p class="table-message">Checking administrator access...</p>
@@ -164,7 +291,9 @@
   </main>
 
   <script>
+
     document.addEventListener("DOMContentLoaded", async function () {
+
       "use strict";
 
       const supabaseClient = window.WeLostSupabase;
@@ -174,7 +303,19 @@
       const searchInput = document.getElementById("record-search");
       const logoutButton = document.getElementById("logout-button");
 
+      // CATEGORY ELEMENTS
+
+      const categoryForm = document.getElementById("category-form");
+      const categoryNameInput = document.getElementById("category-name");
+      const categoryFeedback = document.getElementById("category-feedback");
+      const categoryTable = document.getElementById("category-table");
+      const categoryCount = document.getElementById("category-count");
+      const addCategoryButton = document.getElementById("add-category-button");
+
       let records = [];
+      let categories = [];
+
+      // REQUEST ELEMENTS
 
       const requestsList = document.getElementById("requests-list");
       const requestsFeedback = document.getElementById("requests-feedback");
@@ -194,8 +335,14 @@
         resolved: "Resolved"
       };
 
+      // ==========================================
+      // COMMON FUNCTIONS
+      // ==========================================
+
       function escapeHTML(value) {
+
         return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
           return {
             "&": "&amp;",
             "<": "&lt;",
@@ -203,10 +350,13 @@
             '"': "&quot;",
             "'": "&#039;"
           }[char];
+
         });
+
       }
 
       function formatDate(value) {
+
         if (!value) return "Unknown";
 
         const date = new Date(value + "T00:00:00");
@@ -218,16 +368,114 @@
           month: "short",
           year: "numeric"
         });
+
       }
 
       function showError(message) {
+
         feedback.textContent = message;
         feedback.style.color = "#d98d83";
+
       }
 
+      // ==========================================
+      // CATEGORY MANAGEMENT
+      // ==========================================
+
+      function showCategoryMessage(message, isError) {
+
+        categoryFeedback.textContent = message;
+
+        categoryFeedback.style.color = isError
+          ? "#d98d83"
+          : "#9bb99d";
+
+      }
+
+      // Render category list
+
+      function renderCategories() {
+
+        categoryTable.replaceChildren();
+
+        categoryCount.textContent =
+          categories.length +
+          (categories.length === 1 ? " category" : " categories");
+
+        if (!categories.length) {
+
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+
+          cell.colSpan = 2;
+          cell.className = "table-message";
+          cell.textContent = "No categories found.";
+
+          row.appendChild(cell);
+          categoryTable.appendChild(row);
+
+          return;
+
+        }
+
+        categories.forEach(function (category) {
+
+          const row = document.createElement("tr");
+
+          const nameCell = document.createElement("td");
+          const statusCell = document.createElement("td");
+
+          const status = document.createElement("span");
+
+          nameCell.textContent = category.category_name;
+
+          status.className = "status";
+
+          status.textContent = category.is_active
+            ? "Active"
+            : "Inactive";
+
+          statusCell.appendChild(status);
+
+          row.appendChild(nameCell);
+          row.appendChild(statusCell);
+
+          categoryTable.appendChild(row);
+
+        });
+
+      }
+
+      // Load categories from Supabase
+
+      async function loadCategories() {
+
+        categoryTable.innerHTML =
+          '<tr><td colspan="2" class="table-message">Loading categories...</td></tr>';
+
+        const { data, error } = await supabaseClient
+          .from("incident_categories")
+          .select("id, category_name, is_active, created_at")
+          .order("category_name", { ascending: true });
+
+        if (error) throw error;
+
+        categories = data || [];
+
+        renderCategories();
+
+      }
+
+      // ==========================================
+      // ARCHIVE STATISTICS
+      // ==========================================
+
       function updateStats() {
+
         const published = records.filter(function (record) {
+
           return record.is_published === true;
+
         }).length;
 
         document.getElementById("stat-total").textContent =
@@ -238,24 +486,35 @@
 
         document.getElementById("stat-unpublished").textContent =
           records.length - published;
+
       }
 
+      // ==========================================
+      // MEMORIAL RECORDS
+      // ==========================================
+
       function renderRecords(list) {
+
         if (!list.length) {
+
           tableBody.innerHTML =
             '<tr><td colspan="5" class="table-message">' +
             'No memorial records found.' +
             '</td></tr>';
+
           return;
+
         }
 
         tableBody.innerHTML = list.map(function (record) {
+
           const status = record.is_published
             ? "Published"
             : "Unpublished";
 
           return `
             <tr>
+
               <td>${escapeHTML(record.full_name || "Unnamed")}</td>
 
               <td>${escapeHTML(formatDate(record.death_date))}</td>
@@ -269,7 +528,9 @@
               </td>
 
               <td>
+
                 <div class="draft-actions">
+
                   <a
                     class="small-link"
                     href="edit-record.html?id=${encodeURIComponent(record.id)}"
@@ -284,14 +545,20 @@
                   >
                     Delete
                   </button>
+
                 </div>
+
               </td>
+
             </tr>
           `;
+
         }).join("");
+
       }
 
       async function loadRecords() {
+
         tableBody.innerHTML =
           '<tr><td colspan="5" class="table-message">' +
           'Loading records...' +
@@ -310,14 +577,25 @@
 
         updateStats();
         renderRecords(records);
+
       }
 
+      // ==========================================
+      // CONTACT REQUESTS
+      // ==========================================
+
       function showRequestsMessage(message, isError) {
+
         requestsFeedback.textContent = message;
-        requestsFeedback.style.color = isError ? "#d98d83" : "#9bb99d";
+
+        requestsFeedback.style.color = isError
+          ? "#d98d83"
+          : "#9bb99d";
+
       }
 
       function formatDateTime(value) {
+
         const date = new Date(value);
 
         if (Number.isNaN(date.getTime())) return "—";
@@ -329,16 +607,20 @@
           hour: "2-digit",
           minute: "2-digit"
         });
+
       }
 
       function updateRequestStat() {
+
         document.getElementById("stat-requests").textContent =
           requests.filter(function (item) {
             return item.status === "new";
           }).length;
+
       }
 
       function renderRequests() {
+
         const filter = requestFilter.value;
 
         const list = filter === "all"
@@ -348,12 +630,16 @@
             });
 
         if (!list.length) {
+
           requestsList.innerHTML =
             '<p class="table-message">No requests found.</p>';
+
           return;
+
         }
 
         requestsList.innerHTML = list.map(function (item) {
+
           const typeLabel =
             TYPE_LABELS[item.request_type] || item.request_type;
 
@@ -363,9 +649,11 @@
 
           const statusOptions = Object.keys(STATUS_LABELS)
             .map(function (key) {
+
               return `<option value="${key}"${
                 item.status === key ? " selected" : ""
               }>${STATUS_LABELS[key]}</option>`;
+
             })
             .join("");
 
@@ -377,34 +665,47 @@
             : "";
 
           return `
+
             <article class="request-card">
 
               <header class="request-head">
+
                 <span class="request-type request-type-${escapeHTML(item.request_type)}">
                   ${escapeHTML(typeLabel)}
                 </span>
+
                 <span class="request-date">
                   ${escapeHTML(formatDateTime(item.created_at))}
                 </span>
+
               </header>
 
               <p class="request-from">
+
                 <strong>${escapeHTML(item.name)}</strong> ·
+
                 <a href="mailto:${escapeHTML(item.email)}?subject=${subject}">
                   ${escapeHTML(item.email)}
                 </a>
+
               </p>
 
               ${memorialLine}
 
-              <p class="request-message">${escapeHTML(item.message)}</p>
+              <p class="request-message">
+                ${escapeHTML(item.message)}
+              </p>
 
               <div class="request-actions">
+
                 <label class="request-status-label">
+
                   Status
+
                   <select data-status-id="${escapeHTML(item.id)}">
                     ${statusOptions}
                   </select>
+
                 </label>
 
                 <button
@@ -414,14 +715,19 @@
                 >
                   Delete
                 </button>
+
               </div>
 
             </article>
+
           `;
+
         }).join("");
+
       }
 
       async function loadRequests() {
+
         requestsList.innerHTML =
           '<p class="table-message">Loading requests...</p>';
 
@@ -438,57 +744,225 @@
 
         updateRequestStat();
         renderRequests();
+
       }
 
-      // Supabase client check
+      // ==========================================
+      // SUPABASE CONNECTION
+      // ==========================================
+
       if (!supabaseClient) {
+
         showError("Supabase connection is unavailable.");
+
         return;
+
       }
 
       // Check current login session
+
       const { data: sessionData, error: sessionError } =
         await supabaseClient.auth.getSession();
 
       if (sessionError || !sessionData.session) {
+
         window.location.replace("login.html");
+
         return;
+
       }
 
       const user = sessionData.session.user;
 
       // Only admin users can enter the dashboard
+
       if (user.app_metadata?.role !== "admin") {
+
         await supabaseClient.auth.signOut();
+
         window.location.replace("login.html");
+
         return;
+
       }
 
-      // Load Supabase records
+      // ==========================================
+      // LOAD INCIDENT CATEGORIES
+      // ==========================================
+
       try {
-        await loadRecords();
+
+        await loadCategories();
+
       } catch (error) {
+
+        categoryCount.textContent = "Unavailable";
+
+        categoryTable.innerHTML =
+          '<tr><td colspan="2" class="table-message">Could not load categories. Check that the incident_categories table exists and its RLS policies are configured.</td></tr>';
+
+        showCategoryMessage(
+          "Could not load categories: " + error.message,
+          true
+        );
+
+      }
+
+      // ==========================================
+      // ADD NEW CATEGORY
+      // ==========================================
+
+      categoryForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const categoryName = categoryNameInput.value
+          .trim()
+          .replace(/\s+/g, " ");
+
+        // Validate category name
+
+        if (categoryName.length < 2 || categoryName.length > 80) {
+
+          showCategoryMessage(
+            "Category name must be between 2 and 80 characters.",
+            true
+          );
+
+          categoryNameInput.focus();
+
+          return;
+
+        }
+
+        // Prevent duplicate categories
+
+        const alreadyExists = categories.some(function (item) {
+
+          return item.category_name.trim().toLowerCase() ===
+            categoryName.toLowerCase();
+
+        });
+
+        if (alreadyExists) {
+
+          showCategoryMessage(
+            "This category already exists.",
+            true
+          );
+
+          categoryNameInput.focus();
+
+          return;
+
+        }
+
+        addCategoryButton.disabled = true;
+        addCategoryButton.textContent = "Adding...";
+
+        showCategoryMessage(
+          "Adding category...",
+          false
+        );
+
+        try {
+
+          const { error } = await supabaseClient
+            .from("incident_categories")
+            .insert({
+              category_name: categoryName,
+              is_active: true
+            });
+
+          if (error) {
+
+            if (error.code === "23505") {
+
+              throw new Error(
+                "This category already exists."
+              );
+
+            }
+
+            throw error;
+
+          }
+
+          categoryNameInput.value = "";
+
+          await loadCategories();
+
+          showCategoryMessage(
+            "Category added successfully.",
+            false
+          );
+
+          categoryNameInput.focus();
+
+        } catch (error) {
+
+          showCategoryMessage(
+            "Could not add category: " + error.message,
+            true
+          );
+
+        } finally {
+
+          addCategoryButton.disabled = false;
+
+          addCategoryButton.textContent = "+ Add category";
+
+        }
+
+      });
+
+      // ==========================================
+      // LOAD MEMORIAL RECORDS
+      // ==========================================
+
+      try {
+
+        await loadRecords();
+
+      } catch (error) {
+
         showError(
           "Could not load records: " + error.message
         );
+
       }
 
-      // Load contact / correction / removal requests
+      // ==========================================
+      // LOAD CONTACT REQUESTS
+      // ==========================================
+
       try {
+
         await loadRequests();
+
       } catch (error) {
+
         requestsList.innerHTML =
           '<p class="table-message">Requests could not be loaded.</p>';
+
         showRequestsMessage(
           "Could not load requests: " + error.message,
           true
         );
+
       }
 
-      requestFilter.addEventListener("change", renderRequests);
+      requestFilter.addEventListener(
+        "change",
+        renderRequests
+      );
 
-      // Change the status of a request
+      // ==========================================
+      // CHANGE REQUEST STATUS
+      // ==========================================
+
       requestsList.addEventListener("change", async function (event) {
+
         const select = event.target.closest("[data-status-id]");
 
         if (!select) return;
@@ -506,24 +980,39 @@
         select.disabled = false;
 
         if (error) {
-          showRequestsMessage("Could not update status: " + error.message, true);
+
+          showRequestsMessage(
+            "Could not update status: " + error.message,
+            true
+          );
+
           renderRequests();
+
           return;
+
         }
 
         requests = requests.map(function (item) {
+
           return item.id === requestId
             ? Object.assign({}, item, { status: status })
             : item;
+
         });
 
         updateRequestStat();
         renderRequests();
+
         showRequestsMessage("Status updated.");
+
       });
 
-      // Delete a request
+      // ==========================================
+      // DELETE CONTACT REQUEST
+      // ==========================================
+
       requestsList.addEventListener("click", async function (event) {
+
         const button = event.target.closest("[data-delete-request-id]");
 
         if (!button) return;
@@ -545,10 +1034,17 @@
           .eq("id", requestId);
 
         if (error) {
-          showRequestsMessage("Delete failed: " + error.message, true);
+
+          showRequestsMessage(
+            "Delete failed: " + error.message,
+            true
+          );
+
           button.disabled = false;
           button.textContent = "Delete";
+
           return;
+
         }
 
         requests = requests.filter(function (item) {
@@ -557,26 +1053,39 @@
 
         updateRequestStat();
         renderRequests();
+
         showRequestsMessage("Request deleted.");
+
       });
 
-      // Search records
+      // ==========================================
+      // SEARCH MEMORIAL RECORDS
+      // ==========================================
+
       searchInput.addEventListener("input", function () {
+
         const keyword = searchInput.value.trim().toLowerCase();
 
         const filtered = records.filter(function (record) {
+
           return [
             record.full_name,
             record.district,
             record.hometown
           ].join(" ").toLowerCase().includes(keyword);
+
         });
 
         renderRecords(filtered);
+
       });
 
-      // Delete a record
+      // ==========================================
+      // DELETE MEMORIAL RECORD
+      // ==========================================
+
       tableBody.addEventListener("click", async function (event) {
+
         const button = event.target.closest("[data-delete-id]");
 
         if (!button) return;
@@ -598,10 +1107,16 @@
           .eq("id", recordId);
 
         if (error) {
-          showError("Delete failed: " + error.message);
+
+          showError(
+            "Delete failed: " + error.message
+          );
+
           button.disabled = false;
           button.textContent = "Delete";
+
           return;
+
         }
 
         records = records.filter(function (record) {
@@ -613,33 +1128,48 @@
         const keyword = searchInput.value.trim().toLowerCase();
 
         renderRecords(records.filter(function (record) {
+
           return [
             record.full_name,
             record.district,
             record.hometown
           ].join(" ").toLowerCase().includes(keyword);
+
         }));
 
         feedback.textContent = "Record deleted successfully.";
         feedback.style.color = "#9bb99d";
+
       });
 
-      // Logout
+      // ==========================================
+      // LOGOUT
+      // ==========================================
+
       logoutButton.addEventListener("click", async function () {
+
         logoutButton.disabled = true;
 
         const { error } = await supabaseClient.auth.signOut();
 
         if (error) {
-          showError("Logout failed: " + error.message);
+
+          showError(
+            "Logout failed: " + error.message
+          );
+
           logoutButton.disabled = false;
+
           return;
+
         }
 
         window.location.replace("login.html");
+
       });
 
     });
+
   </script>
 
 </body>
