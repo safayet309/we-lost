@@ -1,3 +1,23 @@
+
+const categorySelect = document.getElementById('incident-category');
+
+if (categorySelect && window.WeLostIncidentCategories) {
+
+    window.WeLostIncidentCategories
+        .loadIntoSelect(categorySelect, 'Select')
+        .catch(function (error) {
+
+            console.warn(
+                'Dynamic categories could not be loaded:',
+                error
+            );
+
+        });
+
+}
+
+
+
 /* submit-page.js — public "Submit a Memorial" form
    Saves the submission in Supabase (table memorial_submissions, status "pending").
    The photo goes to the PRIVATE bucket "submission-photos".
